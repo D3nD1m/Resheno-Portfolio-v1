@@ -1,0 +1,142 @@
+"use client";
+
+import { useEffect, useId, useState } from "react";
+import { contacts } from "@/lib/contacts";
+
+const nav = [
+  { href: "#projects", label: "Проекты" },
+  { href: "#services", label: "Услуги" },
+  { href: "#process", label: "Как работаем" },
+  { href: "#about", label: "О студии" },
+  { href: "#contacts", label: "Контакты" },
+];
+
+export default function Header() {
+  const [open, setOpen] = useState(false);
+  const menuId = useId();
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-line/70 bg-white/75 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 md:px-8">
+        <a href="#top" className="flex items-center gap-2.5" aria-label="РЕШЕНО — наверх">
+          <LogoMark />
+          <span className="text-lg font-extrabold tracking-[0.04em]">РЕШЕНО</span>
+        </a>
+
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Основная навигация">
+          {nav.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-sm font-semibold text-navy/80 transition-colors hover:text-navy"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <a href="#contacts" className="btn-primary hidden px-4 py-2.5 text-sm sm:inline-flex">
+            Обсудить проект
+          </a>
+          <a
+            href={contacts.telegram}
+            className="hidden h-10 w-10 items-center justify-center rounded-xl border border-line bg-white/70 text-navy transition-colors hover:border-teal md:inline-flex"
+            aria-label="Написать в Telegram"
+          >
+            <PlaneIcon />
+          </a>
+          <button
+            type="button"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-white/80 lg:hidden"
+            aria-expanded={open}
+            aria-controls={menuId}
+            aria-label={open ? "Закрыть меню" : "Открыть меню"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <CloseIcon /> : <MenuIcon />}
+          </button>
+        </div>
+      </div>
+
+      {open ? (
+        <div
+          id={menuId}
+          className="border-t border-line bg-white/95 px-5 py-4 backdrop-blur-md lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Мобильное меню"
+        >
+          <nav className="flex flex-col gap-1" aria-label="Мобильная навигация">
+            {nav.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="rounded-xl px-3 py-3 text-base font-semibold hover:bg-mint-soft/60"
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </a>
+            ))}
+            <a
+              href="#contacts"
+              className="btn-primary mt-3"
+              onClick={() => setOpen(false)}
+            >
+              Обсудить проект
+            </a>
+          </nav>
+        </div>
+      ) : null}
+    </header>
+  );
+}
+
+function LogoMark() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden>
+      <rect width="28" height="28" rx="8" fill="#0f2744" />
+      <path d="M8 19V9h4.1c2.3 0 3.7 1.2 3.7 3.1 0 1.3-.7 2.3-1.9 2.7L17 19h-2.8l-2.8-3.1H10.5V19H8zm2.5-5.3h1.4c1 0 1.6-.5 1.6-1.2s-.6-1.2-1.6-1.2h-1.4v2.4z" fill="#fff" />
+      <path d="M18.5 10.5l4 4-4 4" stroke="#7ec8b8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function MenuIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </svg>
+  );
+}
+
+function CloseIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+      <path d="M6 6l12 12M18 6L6 18" />
+    </svg>
+  );
+}
+
+function PlaneIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d="M3.5 11.2 20 3.8c.7-.3 1.4.4 1.1 1.1L13.8 20.5c-.3.7-1.3.6-1.5-.2l-1.5-5.4-5.4-1.5c-.8-.2-.9-1.2-.2-1.5z" />
+    </svg>
+  );
+}
