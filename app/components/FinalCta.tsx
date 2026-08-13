@@ -43,9 +43,6 @@ export default function FinalCta() {
                 </dd>
               </div>
             </dl>
-            <p className="mt-5 text-xs text-white/45">
-              Контакты выше — placeholder. Замените значения в `lib/contacts.ts` перед публикацией.
-            </p>
           </div>
         </div>
       </div>

@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 const steps = [
   { title: "Клиент", text: "Пишет в Telegram" },
   { title: "Бот", text: "Принимает обращение" },
-  { title: "Уточнение", text: "Задаёт нужные вопросы" },
+  { title: "Опрос", text: "Уточняет детали" },
   { title: "Заявка", text: "Собирает данные" },
-  { title: "Администратор", text: "Получает уведомление" },
+  { title: "Админ", text: "Получает уведомление" },
 ];
 
 const replies = ["Записаться", "Узнать цену", "Часы работы"];
@@ -28,7 +28,7 @@ export default function BotCase() {
               {steps.map((step, i) => (
                 <li key={step.title} className="glass rounded-2xl p-3 text-center">
                   <p className="text-[11px] font-bold text-teal">{i + 1}</p>
-                  <p className="mt-1 text-sm font-extrabold">{step.title}</p>
+                  <p className="mt-1 text-sm font-extrabold leading-tight break-words">{step.title}</p>
                   <p className="mt-1 text-[11px] leading-snug text-muted">{step.text}</p>
                 </li>
               ))}

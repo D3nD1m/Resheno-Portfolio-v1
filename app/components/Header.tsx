@@ -112,7 +112,7 @@ function LogoMark() {
     <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden>
       <rect width="28" height="28" rx="8" fill="#0f2744" />
       <path d="M8 19V9h4.1c2.3 0 3.7 1.2 3.7 3.1 0 1.3-.7 2.3-1.9 2.7L17 19h-2.8l-2.8-3.1H10.5V19H8zm2.5-5.3h1.4c1 0 1.6-.5 1.6-1.2s-.6-1.2-1.6-1.2h-1.4v2.4z" fill="#fff" />
-      <path d="M18.5 10.5l4 4-4 4" stroke="#7ec8b8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M18.5 10.5l4 4-4 4" stroke="#4a9ba8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

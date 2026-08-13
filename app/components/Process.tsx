@@ -16,13 +16,8 @@ const stages = [
   },
   {
     n: "04",
-    title: "Разрабатываем и проверяем",
-    text: "Собираем сайт или бота, проверяем на разных устройствах и вместе смотрим промежуточный результат.",
-  },
-  {
-    n: "05",
-    title: "Публикуем и передаём проект",
-    text: "Выкладываем решение, передаём доступы и коротко объясняем, как им пользоваться дальше.",
+    title: "Разрабатываем и запускаем",
+    text: "Собираем сайт или бота, проверяем на устройствах, публикуем и передаём доступы с кратким объяснением.",
   },
 ];
 
@@ -40,7 +35,7 @@ export default function Process() {
           </p>
         </div>
 
-        <ol className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {stages.map((stage) => (
             <li key={stage.n} className="glass rounded-3xl p-5">
               <p className="text-sm font-extrabold text-teal">{stage.n}</p>

@@ -23,7 +23,7 @@ export default function Value() {
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="max-w-2xl animate-fade-up">
           <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">
-            Красивого сайта недостаточно, если клиенту неудобно сделать следующий шаг
+            Создать красивый сайт — недостаточно, если клиенту неудобно сделать следующий шаг
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted">
             Хороший цифровой контакт помогает не только показать услугу, но и провести человека

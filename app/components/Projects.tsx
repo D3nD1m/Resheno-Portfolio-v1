@@ -10,11 +10,6 @@ const cases = [
     href: projectLinks.luna,
     main: "/images/projects/luna-desktop.png",
     mainAlt: "Первый экран Luna Beauty Studio",
-    gallery: [
-      { src: "/images/projects/luna-detail-1.jpg", alt: "Визуал услуг бьюти-студии" },
-      { src: "/images/projects/luna-detail-2.jpg", alt: "Пример услуги на лендинге" },
-      { src: "/images/projects/luna-mobile.png", alt: "Мобильная версия Luna Beauty Studio" },
-    ],
     tags: ["Первый экран", "Услуги", "Галерея", "Запись", "Mobile"],
   },
   {
@@ -25,11 +20,6 @@ const cases = [
     href: projectLinks.northCut,
     main: "/images/projects/northcut-desktop.png",
     mainAlt: "Первый экран North Cut",
-    gallery: [
-      { src: "/images/projects/north-detail-1.jpg", alt: "Процесс стрижки на сайте" },
-      { src: "/images/projects/north-detail-2.jpg", alt: "Каталог услуг North Cut" },
-      { src: "/images/projects/northcut-mobile.png", alt: "Мобильная версия North Cut" },
-    ],
     tags: ["Hero", "Прайс", "Стиль", "Запись", "Mobile"],
   },
   {
@@ -40,11 +30,6 @@ const cases = [
     href: projectLinks.dashboard,
     main: "/images/projects/dashboard-desktop.png",
     mainAlt: "Дашборд обработки обращений",
-    gallery: [
-      { src: "/images/projects/dashboard-desktop.png", alt: "Обзор обращений и статусов" },
-      { src: "/images/projects/luna-detail-3.jpg", alt: "Контекст локального бизнеса" },
-      { src: "/images/projects/north-detail-3.jpg", alt: "Визуальный акцент интерфейса" },
-    ],
     tags: ["Обращения", "Клиенты", "Диалоги", "Статусы", "Автоматизации"],
     note: "Показатели на демонстрационном экране — пример интерфейса, не коммерческий результат студии.",
   },
@@ -68,13 +53,13 @@ export default function Projects() {
         <div className="mt-12 space-y-14">
           {cases.map((item) => (
             <article key={item.id} className="glass-strong overflow-hidden rounded-[2rem]">
-              <div className="grid gap-0 lg:grid-cols-[1.15fr_0.85fr]">
-                <div className="relative min-h-[260px] bg-navy/5 lg:min-h-[420px]">
+              <div className="grid gap-0 lg:grid-cols-[1.35fr_0.65fr]">
+                <div className="relative min-h-[320px] bg-navy/5 sm:min-h-[380px] lg:min-h-[520px]">
                   <Image
                     src={item.main}
                     alt={item.mainAlt}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 55vw"
+                    sizes="(max-width: 1024px) 100vw, 65vw"
                     className="object-cover object-top"
                   />
                 </div>
@@ -104,19 +89,6 @@ export default function Projects() {
                     Открыть проект
                   </a>
                 </div>
-              </div>
-              <div className="grid gap-3 border-t border-line/60 p-4 sm:grid-cols-3 md:p-5">
-                {item.gallery.map((shot) => (
-                  <div key={shot.src + shot.alt} className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-bg-soft">
-                    <Image
-                      src={shot.src}
-                      alt={shot.alt}
-                      fill
-                      sizes="(max-width: 640px) 100vw, 30vw"
-                      className="object-cover object-top"
-                    />
-                  </div>
-                ))}
               </div>
             </article>
           ))}

@@ -1,9 +1,9 @@
 /** Placeholder contacts — replace before publish */
 export const contacts = {
-  email: "hello@resheno.example",
-  telegram: "https://t.me/resheno_example",
-  phone: "+7 (900) 000-00-00",
-  phoneHref: "tel:+79000000000",
+  email: "DimoffDA@yandex.ru",
+  telegram: "https://t.me/d3n_d1m",
+  phone: "+7 (961) 958-52-30",
+  phoneHref: "tel:+79619585230",
 } as const;
 
 export const projectLinks = {
