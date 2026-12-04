@@ -1,6 +1,5 @@
 import Header from "./components/Header";
 import Hero from "./components/Hero";
-import Value from "./components/Value";
 import Projects from "./components/Projects";
 import Services from "./components/Services";
 import Process from "./components/Process";
@@ -14,7 +13,6 @@ export default function Home() {
       <Header />
       <main className="flex-1">
         <Hero />
-        <Value />
         <Projects />
         <Services />
         <Process />

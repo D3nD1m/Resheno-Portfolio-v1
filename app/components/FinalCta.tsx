@@ -2,24 +2,24 @@ import { contacts } from "@/lib/contacts";
 
 export default function FinalCta() {
   return (
-    <section id="contacts" className="scroll-mt-24 pb-16 md:pb-20">
+    <section id="contacts" className="scroll-mt-16 bg-ink pt-16 pb-12 text-ink-text md:pt-24 md:pb-16">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <div className="relative overflow-hidden rounded-[2rem] bg-navy px-6 py-12 text-white md:px-12 md:py-14">
-          <div className="pointer-events-none absolute -top-16 -right-10 h-56 w-56 rounded-full bg-teal/30 blur-3xl" aria-hidden />
-          <div className="pointer-events-none absolute -bottom-20 left-10 h-52 w-52 rounded-full bg-ice/20 blur-3xl" aria-hidden />
+        <div className="relative overflow-hidden rounded-[2rem] border border-ink-line bg-ink-card px-6 py-12 md:px-12 md:py-14">
+          <div className="pointer-events-none absolute -top-16 -right-10 h-56 w-56 rounded-full bg-accent/25 blur-3xl" aria-hidden />
+          <div className="pointer-events-none absolute -bottom-20 left-10 h-52 w-52 rounded-full bg-accent/10 blur-3xl" aria-hidden />
           <div className="relative max-w-2xl">
             <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">
               Расскажите, какую задачу нужно решить
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-white/75">
+            <p className="mt-4 text-base leading-relaxed text-ink-muted">
               Разберусь, что вам нужно: лендинг, бот, ИИ-ассистент или связка из нескольких
               инструментов. Предложу понятный вариант без лишних функций.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={contacts.telegram} className="inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-bold text-navy transition hover:bg-mint-soft">
+              <a href={contacts.telegram} className="btn-accent">
                 Обсудить задачу
               </a>
-              <a href="#projects" className="inline-flex items-center justify-center rounded-full border border-white/30 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10">
+              <a href="#projects" className="btn-ghost-dark">
                 Посмотреть работы
               </a>
             </div>

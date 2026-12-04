@@ -1,262 +1,216 @@
 import Image from "next/image";
 import { projectLinks } from "@/lib/contacts";
 
-type Shot = { src: string; alt: string };
-
 type Case = {
   id: string;
-  type: string;
+  /** якорь для ссылок из первого экрана и подвала */
+  anchor?: string;
+  label: string;
   title: string;
   text: string;
-  main: string;
-  mainAlt: string;
-  tags: string[];
+  image: string;
+  imageAlt: string;
+  imageFit?: string;
+  /** Чем этот проект полезен бизнесу */
+  bridge?: string;
+  badge?: string;
+  status?: string;
+  note?: string;
   href?: string;
   linkLabel?: string;
-  note?: string;
-  status?: string;
-  badge?: string;
-  /** "screen" — скриншот целиком на мятной подложке, для ботов и стримов */
-  layout?: "site" | "screen";
-  details?: Shot[];
-  group: "sites" | "bots" | "ai";
-  /** Мостик: чем этот проект полезен бизнесу */
-  bridge?: string;
+  /** размер ячейки в сетке */
+  size: "hero" | "wide" | "small";
+  details?: { src: string; alt: string }[];
 };
 
 const cases: Case[] = [
   {
-    id: "luna",
-    group: "sites",
-    type: "Лендинг для бьюти-студии",
-    title: "Luna Beauty Studio",
-    text: "Светлый эмоциональный лендинг, который знакомит с услугами студии и мягко ведёт посетителя к записи.",
-    href: projectLinks.luna,
-    main: "/images/projects/luna-desktop.png",
-    mainAlt: "Первый экран Luna Beauty Studio",
-    tags: ["Первый экран", "Услуги", "Галерея", "Запись", "Телефон"],
-  },
-  {
-    id: "north",
-    group: "sites",
-    type: "Лендинг студии мужской стрижки",
-    title: "North Cut",
-    text: "Сдержанный сайт с чёткой подачей услуг, цен и характера студии.",
-    href: projectLinks.northCut,
-    main: "/images/projects/northcut-desktop.png",
-    mainAlt: "Первый экран North Cut",
-    tags: ["Первый экран", "Прайс", "Стиль", "Запись", "Телефон"],
-  },
-  {
-    id: "dashboard",
-    group: "bots",
-    type: "Интерфейс автоматизации для локального бизнеса",
-    title: "Система обработки обращений",
-    text: "Единый интерфейс, в котором бизнес видит обращения, активные сценарии и текущую работу с клиентами.",
-    href: projectLinks.dashboard,
-    main: "/images/projects/dashboard-desktop.png",
-    mainAlt: "Дашборд обработки обращений",
-    tags: ["Обращения", "Клиенты", "Диалоги", "Статусы", "Автоматизации"],
-    note: "Переработанная версия реального проекта: названия и цифры на экране изменены.",
-  },
-  {
-    id: "assistant",
-    group: "bots",
-    layout: "screen",
-    type: "Telegram-бот-ассистент",
-    title: "Секретарь фрилансера",
-    text: "Сам находит заявки в десятках чатов, оценивает, подходят ли они, и пишет готовый отклик. Воронка ведётся кнопками, а заодно бот держит распорядок дня, доходы и расходы.",
-    main: "/images/projects/assistant-main.png",
-    mainAlt: "Лента заявок с оценкой и готовыми откликами в Telegram",
-    tags: ["Telegram", "ИИ-разбор", "Воронка", "Распорядок", "Учёт денег"],
-    badge: "Работает каждый день",
-    bridge:
-      "Для бизнеса: так же бот может следить за заявками, упоминаниями и конкурентами в чатах и присылать вам только главное.",
-  },
-  {
-    id: "discord",
-    group: "bots",
-    layout: "screen",
-    type: "Discord-бот для игрового сообщества",
-    title: "Регистрация на пати",
-    text: "Игрок регистрируется по ссылке без аккаунта и прикладывает скрин. Модераторы одной кнопкой добавляют и удаляют игроков, проверяют скамеров и отмечают посещаемость — список в Discord обновляется сам.",
-    main: "/images/projects/discord-main.png",
-    mainAlt: "Карточка пати с кнопками управления в Discord",
-    details: [
-      { src: "/images/projects/discord-web.png", alt: "Страница регистрации на пати" },
-      { src: "/images/projects/discord-remove.png", alt: "Удаление игрока из списка" },
-      { src: "/images/projects/discord-add.png", alt: "Окно добавления игроков" },
-    ],
-    tags: ["Discord", "Веб-форма", "Модерация", "Антискам", "Посещаемость"],
-    badge: "Реальный заказ",
-    bridge:
-      "Для бизнеса: та же связка «заявка → проверка → список» подходит для записи клиентов, мероприятий и мастер-классов.",
-  },
-  {
     id: "arina",
-    group: "ai",
-    layout: "screen",
-    type: "ИИ-соведущая для стримов",
-    title: "Арина",
-    text: "Моя соведущая на Twitch: VTuber-аватар с голосом, отвечает зрителям, держит чат, пока меня нет, и ведёт тематические вечера. Характер настраивается — от вежливой ведущей до дерзкой соведущей, как здесь.",
-    main: "/images/projects/arina-main.webp",
-    mainAlt: "Сцена стрима: Арина ведёт чат, пока стример отошёл",
+    anchor: "ai",
+    size: "hero",
+    label: "ИИ-ассистент",
+    title: "Арина — ИИ-соведущая",
+    text: "Моя соведущая на Twitch: VTuber-аватар с голосом, отвечает зрителям, держит чат, пока меня нет, и ведёт тематические вечера. Характер настраивается — от вежливой ведущей до дерзкой, как здесь.",
+    image: "/images/projects/arina-main.webp",
+    imageAlt: "Сцена стрима: Арина ведёт чат, пока стример отошёл",
     details: [
       { src: "/images/projects/arina-scene-chat.webp", alt: "Арина ведёт тематический вечер в чате стрима" },
       { src: "/images/projects/arina-chat.png", alt: "Ответы Арины в чате Twitch" },
     ],
-    tags: ["Twitch", "Голос", "Аватар", "OBS", "Сцены"],
     status: "Работает на стримах · развивается",
-    bridge:
-      "Для бизнеса: тот же ИИ-движок отвечает вашим клиентам живым языком и только по вашим данным.",
+    bridge: "Для бизнеса: тот же ИИ-движок отвечает вашим клиентам живым языком и только по вашим данным.",
     href: projectLinks.arinaTwitch,
     linkLabel: "Канал, где она работает",
   },
+  {
+    id: "discord",
+    anchor: "bots",
+    size: "wide",
+    label: "Бот · Discord",
+    title: "Регистрация на пати",
+    text: "Игрок регистрируется по ссылке без аккаунта и прикладывает скрин. Модераторы одной кнопкой добавляют игроков, ловят скамеров и отмечают посещаемость — список обновляется сам.",
+    image: "/images/projects/discord-main.png",
+    imageAlt: "Карточка пати с кнопками управления в Discord",
+    imageFit: "object-cover object-left-top",
+    badge: "Реальный заказ",
+    bridge: "Для бизнеса: та же связка «заявка → проверка → список» — для записи клиентов и мероприятий.",
+  },
+  {
+    id: "assistant",
+    size: "small",
+    label: "Telegram-бот",
+    title: "Секретарь фрилансера",
+    text: "Читает десятки чатов, оценивает заявки и приносит только подходящие — с готовым откликом.",
+    image: "/images/projects/assistant-main.png",
+    imageAlt: "Лента заявок с оценкой и готовыми откликами в Telegram",
+    imageFit: "object-cover object-top",
+    badge: "Работает каждый день",
+  },
+  {
+    id: "dashboard",
+    size: "small",
+    label: "Автоматизация",
+    title: "Система обработки обращений",
+    text: "Единый экран: обращения, клиенты, диалоги и статусы автоматизаций.",
+    image: "/images/projects/dashboard-desktop.png",
+    imageAlt: "Дашборд обработки обращений",
+    imageFit: "object-cover object-left-top",
+    note: "Переработанная версия реального проекта, данные изменены.",
+    href: projectLinks.dashboard,
+    linkLabel: "Открыть",
+  },
+  {
+    id: "luna",
+    anchor: "sites",
+    size: "wide",
+    label: "Сайт · бьюти-студия",
+    title: "Luna Beauty Studio",
+    text: "Светлый лендинг, который знакомит с услугами и мягко ведёт к записи — в пару касаний с телефона.",
+    image: "/images/projects/luna-desktop.png",
+    imageAlt: "Первый экран Luna Beauty Studio",
+    imageFit: "object-cover object-top",
+    href: projectLinks.luna,
+    linkLabel: "Открыть сайт",
+  },
+  {
+    id: "north",
+    size: "wide",
+    label: "Сайт · барбершоп",
+    title: "North Cut",
+    text: "Сдержанный сайт с чёткой подачей услуг, цен и характера студии.",
+    image: "/images/projects/northcut-desktop.png",
+    imageAlt: "Первый экран North Cut",
+    imageFit: "object-cover object-top",
+    href: projectLinks.northCut,
+    linkLabel: "Открыть сайт",
+  },
 ];
 
-const groups: { id: Case["group"]; title: string }[] = [
-  { id: "sites", title: "Сайты" },
-  { id: "bots", title: "Боты и автоматизация" },
-  { id: "ai", title: "ИИ-ассистенты" },
-];
+const cell: Record<Case["size"], string> = {
+  hero: "sm:col-span-2 lg:row-span-2",
+  wide: "sm:col-span-2",
+  small: "",
+};
 
-function SiteMedia({ item }: { item: Case }) {
+function Meta({ item, big }: { item: Case; big?: boolean }) {
   return (
-    <div className="relative min-h-[320px] bg-navy/5 sm:min-h-[380px] lg:min-h-[520px]">
-      <Image
-        src={item.main}
-        alt={item.mainAlt}
-        fill
-        sizes="(max-width: 1024px) 100vw, 65vw"
-        className="object-cover object-top"
-      />
-    </div>
-  );
-}
-
-function ScreenMedia({ item }: { item: Case }) {
-  return (
-    <div className="flex flex-col gap-4 bg-mint-soft/70 p-4 sm:p-6 lg:min-h-[520px] lg:justify-center">
-      <div
-        className={`relative ${item.details?.length ? "h-[300px] sm:h-[400px] lg:h-[420px]" : "h-[420px] sm:h-[520px] lg:h-[560px]"}`}
-      >
-        <Image
-          src={item.main}
-          alt={item.mainAlt}
-          fill
-          sizes="(max-width: 1024px) 100vw, 60vw"
-          className="rounded-2xl object-contain"
-        />
+    <div className={`flex flex-1 flex-col gap-2.5 ${big ? "p-6 md:p-7" : "p-5"}`}>
+      {item.status ? (
+        <p className="flex w-fit items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />
+          {item.status}
+        </p>
+      ) : null}
+      <div className="flex flex-wrap items-center gap-2">
+        <p className="text-[11px] font-bold tracking-[0.12em] text-teal uppercase">{item.label}</p>
+        {item.badge ? (
+          <span className="rounded-full bg-mint-soft px-2.5 py-0.5 text-[11px] font-bold text-teal">
+            {item.badge}
+          </span>
+        ) : null}
       </div>
-      {item.details?.length ? (
-        <ul
-          className={`grid gap-3 ${item.details.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}
+      <h4 className={`font-extrabold tracking-tight ${big ? "text-2xl md:text-[1.75rem]" : "text-lg"}`}>
+        {item.title}
+      </h4>
+      <p className="text-sm leading-relaxed text-muted">{item.text}</p>
+      {item.bridge ? (
+        <p className="border-l-2 border-teal/50 pl-3 text-[13px] leading-relaxed text-navy/80">
+          {item.bridge}
+        </p>
+      ) : null}
+      {item.note ? <p className="text-xs leading-relaxed text-muted/90">{item.note}</p> : null}
+      {item.href ? (
+        <a
+          href={item.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-auto w-fit pt-2 text-sm font-bold text-teal hover:underline"
         >
-          {item.details.map((shot) => (
-            <li
-              key={shot.src}
-              className="relative h-24 overflow-hidden rounded-xl border border-white/70 bg-white/60 sm:h-32"
-            >
-              <Image
-                src={shot.src}
-                alt={shot.alt}
-                fill
-                sizes="(max-width: 1024px) 33vw, 20vw"
-                className="object-cover object-top"
-              />
-            </li>
-          ))}
-        </ul>
+          {item.linkLabel ?? "Открыть"} ↗
+        </a>
       ) : null}
     </div>
   );
 }
 
 function CaseCard({ item }: { item: Case }) {
+  const horizontal = item.size === "wide";
   return (
-    <article className="glass-strong overflow-hidden rounded-[2rem]">
-      <div className="grid gap-0 lg:grid-cols-[1.35fr_0.65fr]">
-        {item.layout === "screen" ? <ScreenMedia item={item} /> : <SiteMedia item={item} />}
-        <div className="flex flex-col justify-center p-6 md:p-8">
-          {item.status ? (
-            <p className="mb-3 flex w-fit items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
-              {item.status}
-            </p>
-          ) : null}
-          <p className="text-xs font-bold tracking-wide text-teal uppercase">{item.type}</p>
-          <h4 className="mt-2 text-2xl font-extrabold">{item.title}</h4>
-          <p className="mt-3 text-sm leading-relaxed text-muted">{item.text}</p>
-          <ul className="mt-5 flex flex-wrap gap-2">
-            {item.tags.map((tag) => (
-              <li
-                key={tag}
-                className="rounded-full border border-mint/70 bg-white/70 px-3 py-1 text-xs font-semibold text-navy/80"
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
-          {item.note ? (
-            <p className="mt-4 text-xs leading-relaxed text-muted/90">{item.note}</p>
-          ) : null}
-          {item.bridge ? (
-            <p className="mt-5 border-l-2 border-teal/60 pl-3 text-xs leading-relaxed text-navy/80">
-              {item.bridge}
-            </p>
-          ) : null}
-          {item.badge ? (
-            <p className="mt-6 w-fit rounded-full border border-teal/40 px-4 py-2 text-xs font-bold text-teal">
-              {item.badge}
-            </p>
-          ) : null}
-          {item.href ? (
-            <a
-              href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary mt-6 w-fit"
-            >
-              {item.linkLabel ?? "Открыть проект"}
-            </a>
-          ) : null}
-        </div>
+    <article
+      id={item.anchor}
+      className={`glass-strong card-lift flex scroll-mt-24 flex-col overflow-hidden rounded-3xl ${
+        horizontal ? "md:flex-row" : ""
+      } ${cell[item.size]}`}
+    >
+      <div
+        className={`relative shrink-0 overflow-hidden bg-bg-soft ${
+          item.size === "hero"
+            ? "h-[260px] sm:h-[340px]"
+            : horizontal
+              ? "h-[220px] md:h-auto md:min-h-[260px] md:w-[46%]"
+              : "h-[170px]"
+        }`}
+      >
+        <Image
+          src={item.image}
+          alt={item.imageAlt}
+          fill
+          sizes={item.size === "small" ? "(max-width: 1024px) 50vw, 25vw" : "(max-width: 1024px) 100vw, 50vw"}
+          className={item.imageFit ?? "object-cover"}
+        />
       </div>
+      {item.details?.length ? (
+        <ul className="grid grid-cols-2 gap-2 px-6 pt-4 md:px-7">
+          {item.details.map((shot) => (
+            <li key={shot.src} className="relative h-24 overflow-hidden rounded-xl border border-mint bg-bg-soft">
+              <Image src={shot.src} alt={shot.alt} fill sizes="25vw" className="object-cover object-top" />
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <Meta item={item} big={item.size === "hero"} />
     </article>
-  );
-}
-
-function CaseList({ items }: { items: Case[] }) {
-  return (
-    <div className="mt-8 space-y-14">
-      {items.map((item) => (
-        <CaseCard key={item.id} item={item} />
-      ))}
-    </div>
   );
 }
 
 export default function Projects() {
   return (
-    <section id="projects" className="scroll-mt-24 bg-bg-soft/60 py-16 md:py-20">
+    <section id="projects" className="scroll-mt-24 py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-bold tracking-[0.16em] text-teal uppercase">Работы</p>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">
-            Что я уже сделал
-          </h2>
+          <h2 className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">Что я уже сделал</h2>
           <p className="mt-4 text-base leading-relaxed text-muted">
             Всё ниже — реальные проекты. Лендинги и дашборд — переработанные версии прошлых заказов,
             названия и данные изменены. Боты и Арина работают прямо сейчас.
           </p>
         </div>
 
-        {groups.map((group) => (
-          <div key={group.id} id={group.id} className="scroll-mt-24">
-            <h3 className="mt-16 text-xl font-extrabold tracking-tight md:text-2xl">{group.title}</h3>
-            <CaseList items={cases.filter((c) => c.group === group.id)} />
-          </div>
-        ))}
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {cases.map((item) => (
+            <CaseCard key={item.id} item={item} />
+          ))}
+        </div>
       </div>
     </section>
   );

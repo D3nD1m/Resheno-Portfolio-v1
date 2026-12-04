@@ -80,12 +80,7 @@ const terms = [
 
 export default function Services() {
   return (
-    <section id="services" className="relative scroll-mt-24 overflow-hidden py-16 md:py-20">
-      <div className="bg-blobs" aria-hidden>
-        <span className="top-10 left-[-40px] h-56 w-56 bg-mint" />
-        <span className="right-[-30px] bottom-20 h-64 w-64 bg-ice" />
-      </div>
-
+    <section id="services" className="relative scroll-mt-24 overflow-hidden bg-bg-soft/60 py-16 md:py-24">
       <div className="relative mx-auto max-w-6xl px-5 md:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-bold tracking-[0.16em] text-teal uppercase">Услуги</p>
@@ -99,7 +94,7 @@ export default function Services() {
             <li key={service.title} className="glass card-lift flex flex-col rounded-3xl p-5 md:p-6">
               <div className="flex items-start gap-3">
                 <span
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-mint/70 bg-mint-soft/60 text-navy"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-mint-soft text-teal"
                   aria-hidden
                 >
                   <ServiceIconMark type={service.icon} />
@@ -111,13 +106,13 @@ export default function Services() {
                 <span className="rounded-full border border-line bg-white/70 px-2.5 py-1 text-[11px] font-semibold text-navy/75">
                   {service.term}
                 </span>
-                <span className="rounded-full border border-mint/80 bg-mint-soft/50 px-2.5 py-1 text-[11px] font-bold text-navy">
+                <span className="rounded-full bg-mint-soft px-2.5 py-1 text-[11px] font-bold text-teal">
                   {service.price}
                 </span>
               </div>
             </li>
           ))}
-          <li className="flex flex-col rounded-3xl bg-navy p-5 text-white md:p-6">
+          <li className="flex flex-col rounded-3xl bg-teal p-5 text-white md:p-6">
             <h3 className="pt-1.5 text-lg font-extrabold tracking-tight">Своя задача?</h3>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-white/75">
               Магазин, MVP, документы, HR или что-то нестандартное. Опишите — назову цену и срок в
@@ -125,7 +120,7 @@ export default function Services() {
             </p>
             <a
               href={contacts.telegram}
-              className="mt-5 inline-flex w-fit items-center rounded-full bg-white px-4 py-2 text-sm font-bold text-navy transition hover:bg-mint-soft"
+              className="mt-5 inline-flex w-fit items-center rounded-full bg-white px-4 py-2 text-sm font-bold text-teal transition hover:bg-mint-soft"
             >
               Написать в Telegram ↗
             </a>
@@ -145,7 +140,7 @@ export default function Services() {
           ))}
         </ul>
 
-        <div className="mt-5 rounded-2xl border border-mint/70 bg-mint-soft/40 px-5 py-4 text-sm font-semibold text-navy md:px-6">
+        <div className="mt-5 rounded-2xl border border-mint bg-white px-5 py-4 text-sm font-semibold text-navy md:px-6">
           После запуска: поддержка и доработки{" "}
           <span className="font-extrabold">от 1 500 ₽/мес</span>
         </div>

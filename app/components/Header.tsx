@@ -31,13 +31,13 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/70 bg-white/75 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-ink-line/70 bg-ink/85 text-ink-text backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 md:px-8">
         <a href="#top" className="flex items-center gap-2.5" aria-label="РЕШЕНО — наверх">
           <LogoMark />
           <span className="flex flex-col leading-none">
             <span className="text-lg font-extrabold tracking-[0.04em]">РЕШЕНО</span>
-            <span className="mt-0.5 text-[11px] font-semibold text-muted">Денис</span>
+            <span className="mt-0.5 text-[11px] font-semibold text-ink-soft">Денис</span>
           </span>
         </a>
 
@@ -46,7 +46,7 @@ export default function Header() {
             <a
               key={item.href}
               href={item.href}
-              className="text-sm font-semibold text-navy/80 transition-colors hover:text-navy"
+              className="text-sm font-semibold text-ink-muted transition-colors hover:text-ink-text"
             >
               {item.label}
             </a>
@@ -55,20 +55,20 @@ export default function Header() {
 
         <div className="flex items-center gap-2">
           <span className="hidden sm:inline-flex">
-            <a href="#contacts" className="btn-primary px-4 py-2.5 text-sm">
+            <a href="#contacts" className="btn-accent px-4 py-2.5 text-sm">
               Обсудить задачу
             </a>
           </span>
           <a
             href={contacts.telegram}
-            className="hidden h-10 w-10 items-center justify-center rounded-xl border border-line bg-white/70 text-navy transition-colors hover:border-teal md:inline-flex"
+            className="hidden h-10 w-10 items-center justify-center rounded-xl border border-ink-line bg-ink-card text-ink-text transition-colors hover:border-accent md:inline-flex"
             aria-label="Написать в Telegram"
           >
             <PlaneIcon />
           </a>
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-white/80 lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-ink-line bg-ink-card text-ink-text lg:hidden"
             aria-expanded={open}
             aria-controls={menuId}
             aria-label={open ? "Закрыть меню" : "Открыть меню"}
@@ -82,7 +82,7 @@ export default function Header() {
       {open ? (
         <div
           id={menuId}
-          className="border-t border-line bg-white/95 px-5 py-4 backdrop-blur-md lg:hidden"
+          className="border-t border-ink-line bg-ink/95 px-5 py-4 backdrop-blur-md lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Мобильное меню"
@@ -92,7 +92,7 @@ export default function Header() {
               <a
                 key={item.href}
                 href={item.href}
-                className="rounded-xl px-3 py-3 text-base font-semibold hover:bg-mint-soft/60"
+                className="rounded-xl px-3 py-3 text-base font-semibold hover:bg-ink-card"
                 onClick={() => setOpen(false)}
               >
                 {item.label}
@@ -100,7 +100,7 @@ export default function Header() {
             ))}
             <a
               href="#contacts"
-              className="btn-primary mt-3"
+              className="btn-accent mt-3"
               onClick={() => setOpen(false)}
             >
               Обсудить задачу
@@ -115,9 +115,9 @@ export default function Header() {
 function LogoMark() {
   return (
     <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden>
-      <rect width="28" height="28" rx="8" fill="#0f2744" />
-      <path d="M8 19V9h4.1c2.3 0 3.7 1.2 3.7 3.1 0 1.3-.7 2.3-1.9 2.7L17 19h-2.8l-2.8-3.1H10.5V19H8zm2.5-5.3h1.4c1 0 1.6-.5 1.6-1.2s-.6-1.2-1.6-1.2h-1.4v2.4z" fill="#fff" />
-      <path d="M18.5 10.5l4 4-4 4" stroke="#4a9ba8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <rect width="28" height="28" rx="8" fill="#8b7bff" />
+      <path d="M8 19V9h4.1c2.3 0 3.7 1.2 3.7 3.1 0 1.3-.7 2.3-1.9 2.7L17 19h-2.8l-2.8-3.1H10.5V19H8zm2.5-5.3h1.4c1 0 1.6-.5 1.6-1.2s-.6-1.2-1.6-1.2h-1.4v2.4z" fill="#0b0b10" />
+      <path d="M18.5 10.5l4 4-4 4" stroke="#0b0b10" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

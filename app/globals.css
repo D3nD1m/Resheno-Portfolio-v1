@@ -1,20 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f7faf9;
-  --bg-soft: #eef7f4;
-  --mint: #bfdce1;
-  --mint-soft: #d9ecf0;
-  --teal: #4a9ba8;
-  --ice: #d2e6ee;
-  --navy: #0f2744;
-  --navy-deep: #0a1b30;
-  --muted: #5a6b7a;
-  --line: rgba(15, 39, 68, 0.1);
-  --glass: rgba(255, 255, 255, 0.72);
-  --glass-strong: rgba(255, 255, 255, 0.88);
+  /* светлая часть */
+  --bg: #f6f5f1;
+  --bg-soft: #efede6;
+  --mint: #e6e3da;
+  --mint-soft: #efedfb;
+  --teal: #5b4beb;
+  --ice: #e4e0fb;
+  --navy: #16151c;
+  --navy-deep: #0b0b10;
+  --muted: #55536a;
+  --line: rgba(22, 21, 28, 0.1);
+  --glass: #ffffff;
+  --glass-strong: #ffffff;
   --white: #ffffff;
-  --focus: #1f6f8b;
+  --focus: #5b4beb;
+  /* тёмная часть: шапка, первый экран, контакты */
+  --ink: #0b0b10;
+  --ink-card: #15151d;
+  --ink-line: #26263a;
+  --ink-text: #ecebf5;
+  --ink-muted: #b4b2c8;
+  --ink-soft: #a3a1b8;
+  --accent: #8b7bff;
+  --accent-soft: #b9afff;
 }
 
 @theme inline {
@@ -30,6 +40,14 @@
   --color-line: var(--line);
   --color-glass: var(--glass);
   --color-glass-strong: var(--glass-strong);
+  --color-ink: var(--ink);
+  --color-ink-card: var(--ink-card);
+  --color-ink-line: var(--ink-line);
+  --color-ink-text: var(--ink-text);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-soft: var(--ink-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
   --font-sans: var(--font-manrope);
 }
 
@@ -50,7 +68,7 @@ body {
 }
 
 ::selection {
-  background: rgba(126, 200, 184, 0.35);
+  background: rgba(139, 123, 255, 0.3);
 }
 
 :focus-visible {
@@ -74,18 +92,18 @@ body {
 
 .glass {
   background: var(--glass);
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--mint);
   box-shadow:
-    0 10px 30px rgba(15, 39, 68, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(10px);
+    0 1px 2px rgba(20, 20, 40, 0.04),
+    0 8px 24px rgba(20, 20, 40, 0.06);
 }
 
 .glass-strong {
   background: var(--glass-strong);
-  border: 1px solid rgba(184, 230, 216, 0.55);
-  box-shadow: 0 12px 34px rgba(15, 39, 68, 0.07);
-  backdrop-filter: blur(12px);
+  border: 1px solid var(--mint);
+  box-shadow:
+    0 1px 2px rgba(20, 20, 40, 0.04),
+    0 10px 30px rgba(20, 20, 40, 0.07);
 }
 
 .btn-primary {
@@ -94,7 +112,7 @@ body {
   justify-content: center;
   gap: 0.5rem;
   border-radius: 9999px;
-  background: var(--navy);
+  background: var(--teal);
   color: #fff;
   font-size: 0.9375rem;
   font-weight: 700;
@@ -105,7 +123,7 @@ body {
 }
 
 .btn-primary:hover {
-  background: var(--navy-deep);
+  background: #4a3bd6;
   transform: translateY(-1px);
 }
 
@@ -115,8 +133,8 @@ body {
   justify-content: center;
   gap: 0.5rem;
   border-radius: 9999px;
-  border: 1.5px solid rgba(126, 200, 184, 0.85);
-  background: rgba(255, 255, 255, 0.55);
+  border: 1.5px solid var(--mint);
+  background: #fff;
   color: var(--navy);
   font-size: 0.9375rem;
   font-weight: 700;
@@ -125,6 +143,48 @@ body {
     border-color 0.25s ease,
     background-color 0.25s ease,
     transform 0.25s ease;
+}
+
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: var(--accent);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  padding: 0.9rem 1.5rem;
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.btn-accent:hover {
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+.btn-ghost-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid #34334a;
+  color: var(--ink-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  padding: 0.9rem 1.5rem;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.btn-ghost-dark:hover {
+  border-color: var(--accent);
+  background: rgba(139, 123, 255, 0.08);
 }
 
 .btn-secondary:hover {
@@ -169,7 +229,7 @@ body {
 
 .card-lift:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 40px rgba(15, 39, 68, 0.1);
+  box-shadow: 0 18px 40px rgba(20, 20, 40, 0.1);
 }
 
 .flow-line {

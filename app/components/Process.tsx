@@ -23,7 +23,7 @@ const stages = [
 
 export default function Process() {
   return (
-    <section id="process" className="scroll-mt-24 bg-bg-soft/50 py-16 md:py-20">
+    <section id="process" className="scroll-mt-24 py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-bold tracking-[0.16em] text-teal uppercase">Как работаю</p>
