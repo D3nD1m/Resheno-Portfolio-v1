@@ -35,7 +35,7 @@ export default function Hero() {
         <div className="mx-auto max-w-3xl text-center animate-fade-up">
           <p className="mx-auto inline-flex items-center gap-2 rounded-full border border-mint/80 bg-white/70 px-4 py-1.5 text-xs font-bold tracking-wide text-navy/80">
             <span className="h-1.5 w-1.5 rounded-full bg-teal" aria-hidden />
-            Денис · сайты, боты и ИИ-ассистенты
+            Без посредников · от идеи до запуска
           </p>
           <h1 className="mt-6 text-4xl leading-[1.12] font-extrabold tracking-tight sm:text-5xl md:text-[3.25rem]">
             Сайты, боты и ИИ,
