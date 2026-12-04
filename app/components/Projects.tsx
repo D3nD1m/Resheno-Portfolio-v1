@@ -19,7 +19,7 @@ type Case = {
   /** "screen" — скриншот целиком на мятной подложке, для ботов и стримов */
   layout?: "site" | "screen";
   details?: Shot[];
-  group: "business" | "community";
+  group: "sites" | "bots" | "ai";
   /** Мостик: чем этот проект полезен бизнесу */
   bridge?: string;
 };
@@ -27,7 +27,7 @@ type Case = {
 const cases: Case[] = [
   {
     id: "luna",
-    group: "business",
+    group: "sites",
     type: "Лендинг для бьюти-студии",
     title: "Luna Beauty Studio",
     text: "Светлый эмоциональный лендинг, который знакомит с услугами студии и мягко ведёт посетителя к записи.",
@@ -38,7 +38,7 @@ const cases: Case[] = [
   },
   {
     id: "north",
-    group: "business",
+    group: "sites",
     type: "Лендинг студии мужской стрижки",
     title: "North Cut",
     text: "Сдержанный сайт с чёткой подачей услуг, цен и характера студии.",
@@ -49,7 +49,7 @@ const cases: Case[] = [
   },
   {
     id: "dashboard",
-    group: "business",
+    group: "bots",
     type: "Интерфейс автоматизации для локального бизнеса",
     title: "Система обработки обращений",
     text: "Единый интерфейс, в котором бизнес видит обращения, активные сценарии и текущую работу с клиентами.",
@@ -57,11 +57,11 @@ const cases: Case[] = [
     main: "/images/projects/dashboard-desktop.png",
     mainAlt: "Дашборд обработки обращений",
     tags: ["Обращения", "Клиенты", "Диалоги", "Статусы", "Автоматизации"],
-    note: "Показатели на демонстрационном экране — пример интерфейса, не коммерческий результат студии.",
+    note: "Переработанная версия реального проекта: названия и цифры на экране изменены.",
   },
   {
     id: "assistant",
-    group: "business",
+    group: "bots",
     layout: "screen",
     type: "Telegram-бот-ассистент",
     title: "Секретарь фрилансера",
@@ -73,7 +73,7 @@ const cases: Case[] = [
   },
   {
     id: "discord",
-    group: "community",
+    group: "bots",
     layout: "screen",
     type: "Discord-бот для игрового сообщества",
     title: "Регистрация на пати",
@@ -92,11 +92,11 @@ const cases: Case[] = [
   },
   {
     id: "arina",
-    group: "community",
+    group: "ai",
     layout: "screen",
     type: "ИИ-соведущая для стримов",
     title: "Арина",
-    text: "VTuber-аватар с голосом: отвечает зрителям, держит чат, пока стримера нет, и ведёт тематические вечера. Характер настраивается — от вежливой ведущей до дерзкой соведущей, как здесь.",
+    text: "Моя соведущая на Twitch: VTuber-аватар с голосом, отвечает зрителям, держит чат, пока меня нет, и ведёт тематические вечера. Характер настраивается — от вежливой ведущей до дерзкой соведущей, как здесь.",
     main: "/images/projects/arina-main.webp",
     mainAlt: "Сцена стрима: Арина ведёт чат, пока стример отошёл",
     details: [
@@ -110,6 +110,12 @@ const cases: Case[] = [
     href: projectLinks.arinaTwitch,
     linkLabel: "Канал, где она работает",
   },
+];
+
+const groups: { id: Case["group"]; title: string }[] = [
+  { id: "sites", title: "Сайты" },
+  { id: "bots", title: "Боты и автоматизация" },
+  { id: "ai", title: "ИИ-ассистенты" },
 ];
 
 function SiteMedia({ item }: { item: Case }) {
@@ -233,30 +239,22 @@ export default function Projects() {
     <section id="projects" className="scroll-mt-24 bg-bg-soft/60 py-16 md:py-20">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-bold tracking-[0.16em] text-teal uppercase">Проекты</p>
+          <p className="text-xs font-bold tracking-[0.16em] text-teal uppercase">Работы</p>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">
-            Сайты, боты и ИИ-помощники
+            Что я уже сделал
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted">
-            Ниже — готовые решения, которые показывают подход студии: от публичного лендинга и
-            интерфейса обращений до ботов и ИИ-соведущей, которые работают каждый день.
+            Всё ниже — реальные проекты. Лендинги и дашборд — переработанные версии прошлых заказов,
+            названия и данные изменены. Боты и Арина работают прямо сейчас.
           </p>
         </div>
 
-        <h3 className="mt-12 text-xl font-extrabold tracking-tight md:text-2xl">Для бизнеса</h3>
-        <CaseList items={cases.filter((c) => c.group === "business")} />
-
-        <div id="community" className="mt-20 max-w-2xl scroll-mt-24">
-          <h3 className="text-xl font-extrabold tracking-tight md:text-2xl">
-            Для сообществ и стримеров
-          </h3>
-          <p className="mt-3 text-base leading-relaxed text-muted">
-            Те же боты, ИИ и автоматизация работают там, где клиенты — это зрители и игроки.
-            Здесь проекты для Discord, Twitch и онлайн-сообществ — и под каждым видно, как то же
-            решение пригодится бизнесу.
-          </p>
-        </div>
-        <CaseList items={cases.filter((c) => c.group === "community")} />
+        {groups.map((group) => (
+          <div key={group.id} id={group.id} className="scroll-mt-24">
+            <h3 className="mt-16 text-xl font-extrabold tracking-tight md:text-2xl">{group.title}</h3>
+            <CaseList items={cases.filter((c) => c.group === group.id)} />
+          </div>
+        ))}
       </div>
     </section>
   );

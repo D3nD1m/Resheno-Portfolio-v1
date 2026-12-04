@@ -35,20 +35,20 @@ export default function Hero() {
         <div className="mx-auto max-w-3xl text-center animate-fade-up">
           <p className="mx-auto inline-flex items-center gap-2 rounded-full border border-mint/80 bg-white/70 px-4 py-1.5 text-xs font-bold tracking-wide text-navy/80">
             <span className="h-1.5 w-1.5 rounded-full bg-teal" aria-hidden />
-            Сайты, боты и ИИ для бизнеса и сообществ
+            Денис · сайты, боты и ИИ-ассистенты
           </p>
           <h1 className="mt-6 text-4xl leading-[1.12] font-extrabold tracking-tight sm:text-5xl md:text-[3.25rem]">
-            Сайт привлекает.
+            Сайты, боты и ИИ,
             <br />
-            Автоматизация не даёт заявке потеряться.
+            которые реально работают
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
-            Создаём понятные цифровые решения для бизнеса — от первого экрана до обработки
-            обращения. А для онлайн-сообществ и стримеров — ботов и ИИ-соведущих.
+            Я Денис и делаю всё сам: от первого экрана сайта до ИИ-соведущей на стриме. Каждый
+            проект ниже — реальная работа, а не шаблон.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a href="#contacts" className="btn-primary">
-              Обсудить проект
+              Обсудить задачу
             </a>
             <a href="#projects" className="btn-secondary">
               Посмотреть работы
