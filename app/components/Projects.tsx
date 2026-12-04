@@ -3,8 +3,7 @@ import { projectLinks } from "@/lib/contacts";
 
 type Case = {
   id: string;
-  /** якорь для ссылок из первого экрана и подвала */
-  anchor?: string;
+  block: "business" | "community";
   label: string;
   title: string;
   text: string;
@@ -25,49 +24,52 @@ type Case = {
 
 const cases: Case[] = [
   {
-    id: "arina",
-    anchor: "ai",
+    id: "luna",
+    block: "business",
     size: "hero",
-    label: "ИИ-ассистент",
-    title: "Арина — ИИ-соведущая",
-    text: "Моя соведущая на Twitch: VTuber-аватар с голосом, отвечает зрителям, держит чат, пока меня нет, и ведёт тематические вечера. Характер настраивается — от вежливой ведущей до дерзкой, как здесь.",
-    image: "/images/projects/arina-main.webp",
-    imageAlt: "Сцена стрима: Арина ведёт чат, пока стример отошёл",
+    label: "Сайт · бьюти-студия",
+    title: "Luna Beauty Studio",
+    text: "Светлый эмоциональный лендинг: знакомит с услугами студии и мягко ведёт посетителя к записи — в пару касаний с телефона.",
+    image: "/images/projects/luna-desktop.png",
+    imageAlt: "Первый экран Luna Beauty Studio",
+    imageFit: "object-cover object-top",
     details: [
-      { src: "/images/projects/arina-scene-chat.webp", alt: "Арина ведёт тематический вечер в чате стрима" },
-      { src: "/images/projects/arina-chat.png", alt: "Ответы Арины в чате Twitch" },
+      { src: "/images/projects/luna-detail-1.jpg", alt: "Блок услуг Luna Beauty Studio" },
+      { src: "/images/projects/luna-detail-2.jpg", alt: "Галерея работ Luna Beauty Studio" },
     ],
-    status: "Работает на стримах · развивается",
-    bridge: "Для бизнеса: тот же ИИ-движок отвечает вашим клиентам живым языком и только по вашим данным.",
-    href: projectLinks.arinaTwitch,
-    linkLabel: "Канал, где она работает",
-  },
-  {
-    id: "discord",
-    anchor: "bots",
-    size: "wide",
-    label: "Бот · Discord",
-    title: "Регистрация на пати",
-    text: "Игрок регистрируется по ссылке без аккаунта и прикладывает скрин. Модераторы одной кнопкой добавляют игроков, ловят скамеров и отмечают посещаемость — список обновляется сам.",
-    image: "/images/projects/discord-main.png",
-    imageAlt: "Карточка пати с кнопками управления в Discord",
-    imageFit: "object-cover object-left-top",
-    badge: "Реальный заказ",
-    bridge: "Для бизнеса: та же связка «заявка → проверка → список» — для записи клиентов и мероприятий.",
+    note: "Переработанная версия реального заказа, название изменено.",
+    href: projectLinks.luna,
+    linkLabel: "Открыть сайт",
   },
   {
     id: "assistant",
-    size: "small",
+    block: "business",
+    size: "wide",
     label: "Telegram-бот",
-    title: "Секретарь фрилансера",
-    text: "Читает десятки чатов, оценивает заявки и приносит только подходящие — с готовым откликом.",
+    title: "Секретарь, который сам находит мне заказы",
+    text: "Каждый день читает десятки чатов, оценивает заявки и приносит только подходящие — с готовым откликом. Воронка ведётся кнопками прямо в Telegram.",
     image: "/images/projects/assistant-main.png",
     imageAlt: "Лента заявок с оценкой и готовыми откликами в Telegram",
     imageFit: "object-cover object-top",
     badge: "Работает каждый день",
+    bridge: "Для бизнеса: такой же бот следит за заявками, упоминаниями и конкурентами в чатах и присылает вам только главное.",
+  },
+  {
+    id: "north",
+    block: "business",
+    size: "small",
+    label: "Сайт · барбершоп",
+    title: "North Cut",
+    text: "Сдержанный сайт с чёткой подачей услуг, цен и характера студии.",
+    image: "/images/projects/northcut-desktop.png",
+    imageAlt: "Первый экран North Cut",
+    imageFit: "object-cover object-top",
+    href: projectLinks.northCut,
+    linkLabel: "Открыть сайт",
   },
   {
     id: "dashboard",
+    block: "business",
     size: "small",
     label: "Автоматизация",
     title: "Система обработки обращений",
@@ -80,29 +82,44 @@ const cases: Case[] = [
     linkLabel: "Открыть",
   },
   {
-    id: "luna",
-    anchor: "sites",
+    id: "discord",
+    block: "community",
     size: "wide",
-    label: "Сайт · бьюти-студия",
-    title: "Luna Beauty Studio",
-    text: "Светлый лендинг, который знакомит с услугами и мягко ведёт к записи — в пару касаний с телефона.",
-    image: "/images/projects/luna-desktop.png",
-    imageAlt: "Первый экран Luna Beauty Studio",
-    imageFit: "object-cover object-top",
-    href: projectLinks.luna,
-    linkLabel: "Открыть сайт",
+    label: "Бот · Discord",
+    title: "Регистрация на пати",
+    text: "Игрок регистрируется по ссылке без аккаунта и прикладывает скрин. Модераторы одной кнопкой добавляют игроков, ловят скамеров и отмечают посещаемость — список обновляется сам.",
+    image: "/images/projects/discord-main.png",
+    imageAlt: "Карточка пати с кнопками управления в Discord",
+    imageFit: "object-cover object-left-top",
+    badge: "Реальный заказ",
+    bridge: "Для бизнеса: та же связка «заявка → проверка → список» — для записи клиентов и мероприятий.",
   },
   {
-    id: "north",
+    id: "arina",
+    block: "community",
     size: "wide",
-    label: "Сайт · барбершоп",
-    title: "North Cut",
-    text: "Сдержанный сайт с чёткой подачей услуг, цен и характера студии.",
-    image: "/images/projects/northcut-desktop.png",
-    imageAlt: "Первый экран North Cut",
-    imageFit: "object-cover object-top",
-    href: projectLinks.northCut,
-    linkLabel: "Открыть сайт",
+    label: "ИИ-ассистент",
+    title: "Арина — ИИ-соведущая",
+    text: "Соведущая на Twitch: VTuber-аватар с голосом, отвечает зрителям, держит чат, пока меня нет, и ведёт тематические вечера.",
+    image: "/images/projects/arina-main.webp",
+    imageAlt: "Сцена стрима: Арина ведёт чат, пока стример отошёл",
+    status: "Работает на стримах · развивается",
+    bridge: "Для бизнеса: тот же ИИ-движок отвечает вашим клиентам живым языком и только по вашим данным.",
+    href: projectLinks.arinaTwitch,
+    linkLabel: "Канал, где она работает",
+  },
+];
+
+const blocks: { id: Case["block"]; title: string; text: string }[] = [
+  {
+    id: "business",
+    title: "Для бизнеса",
+    text: "Сайты, с которых записываются, и боты, которые не дают заявкам потеряться.",
+  },
+  {
+    id: "community",
+    title: "Для сообществ и стримеров",
+    text: "Боты для Discord-сообществ и ИИ-соведущая для стримов.",
   },
 ];
 
@@ -157,7 +174,6 @@ function CaseCard({ item }: { item: Case }) {
   const horizontal = item.size === "wide";
   return (
     <article
-      id={item.anchor}
       className={`glass-strong card-lift flex scroll-mt-24 flex-col overflow-hidden rounded-3xl ${
         horizontal ? "md:flex-row" : ""
       } ${cell[item.size]}`}
@@ -202,15 +218,25 @@ export default function Projects() {
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">Что я уже сделал</h2>
           <p className="mt-4 text-base leading-relaxed text-muted">
             Всё ниже — реальные проекты. Лендинги и дашборд — переработанные версии прошлых заказов,
-            названия и данные изменены. Боты и Арина работают прямо сейчас.
+            названия и данные изменены. Боты работают прямо сейчас.
           </p>
         </div>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {cases.map((item) => (
-            <CaseCard key={item.id} item={item} />
-          ))}
-        </div>
+        {blocks.map((block) => (
+          <div key={block.id} id={block.id} className="scroll-mt-24">
+            <div className="mt-14 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h3 className="text-xl font-extrabold tracking-tight md:text-2xl">{block.title}</h3>
+              <p className="text-sm text-muted">{block.text}</p>
+            </div>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {cases
+                .filter((c) => c.block === block.id)
+                .map((item) => (
+                  <CaseCard key={item.id} item={item} />
+                ))}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

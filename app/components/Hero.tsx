@@ -2,23 +2,23 @@ import Image from "next/image";
 
 const shots = [
   {
-    href: "#ai",
-    label: "Арина — ИИ-соведущая",
-    image: "/images/projects/arina-main.webp",
-    alt: "Сцена стрима с ИИ-соведущей Ариной",
+    href: "#business",
+    label: "Luna Beauty Studio",
+    image: "/images/projects/luna-desktop.png",
+    alt: "Лендинг Luna Beauty Studio",
     box: "top-0 right-0 h-[290px] w-[88%]",
-    fit: "object-cover",
+    fit: "object-cover object-top",
   },
   {
-    href: "#bots",
-    label: "Discord-бот для пати",
-    image: "/images/projects/discord-main.png",
-    alt: "Карточка пати с кнопками управления в Discord",
+    href: "#business",
+    label: "North Cut",
+    image: "/images/projects/northcut-desktop.png",
+    alt: "Лендинг North Cut",
     box: "bottom-0 left-0 h-[200px] w-[56%]",
-    fit: "object-cover object-left-top",
+    fit: "object-cover object-top",
   },
   {
-    href: "#bots",
+    href: "#business",
     label: "Telegram-секретарь",
     image: "/images/projects/assistant-main.png",
     alt: "Лента заявок с готовыми откликами в Telegram",
@@ -40,7 +40,7 @@ export default function Hero() {
             Сайты, боты и ИИ, <span className="text-accent-soft">которые реально работают</span>
           </h1>
           <p className="max-w-xl text-base leading-relaxed text-ink-muted md:text-lg">
-            Я Денис и делаю всё сам: от первого экрана сайта до ИИ-соведущей на стриме. Ниже — мои
+            Я Денис и делаю всё сам: сайты, ботов и ИИ-ассистентов — от идеи до запуска. Ниже — мои
             работы, и боты среди них работают прямо сейчас.
           </p>
           <div className="flex flex-wrap gap-3">
@@ -78,7 +78,7 @@ export default function Hero() {
         </div>
 
         <a
-          href="#ai"
+          href="#business"
           className="relative block aspect-[16/10] w-full overflow-hidden rounded-2xl border border-ink-line md:hidden"
         >
           <Image
@@ -86,7 +86,7 @@ export default function Hero() {
             alt={shots[0].alt}
             fill
             sizes="100vw"
-            className="object-cover"
+            className="object-cover object-top"
             priority
           />
         </a>
