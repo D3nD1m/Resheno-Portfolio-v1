@@ -9,7 +9,11 @@ type ServiceIcon =
   | "crm"
   | "auto"
   | "mvp"
-  | "community";
+  | "community"
+  | "deal"
+  | "edit"
+  | "shield"
+  | "support";
 
 const services: {
   title: string;
@@ -69,12 +73,23 @@ const services: {
   },
 ];
 
-const terms = [
-  { title: "Индивидуальные условия", text: "Оплату и этапы обсуждаем под вашу задачу." },
-  { title: "Правки включены", text: "Входят в цену, без доплат." },
+const terms: { title: string; text: string; icon: ServiceIcon; price?: string }[] = [
+  {
+    title: "Индивидуальные условия",
+    text: "Оплату и этапы обсуждаем под вашу задачу.",
+    icon: "deal",
+  },
+  { title: "Правки включены", text: "Входят в цену, без доплат.", icon: "edit" },
   {
     title: "2 недели гарантии",
     text: "Если что-то не работает, как договорились, чиню бесплатно.",
+    icon: "shield",
+  },
+  {
+    title: "Поддержка",
+    text: "После запуска: доработки и помощь, когда проект растёт.",
+    icon: "support",
+    price: "от 1 500 ₽/мес",
   },
 ];
 
@@ -127,23 +142,30 @@ export default function Services() {
           </li>
         </ul>
 
-        <p className="mt-8 max-w-3xl text-base leading-relaxed text-navy">
+        <p className="mt-6 text-sm leading-relaxed text-muted">
           «От» - нижняя граница: точная цена зависит от задачи, и я называю её до начала работы.
         </p>
 
-        <ul className="mt-6 grid gap-3 md:grid-cols-3">
+        <h3 className="mt-14 text-xl font-extrabold tracking-tight md:text-2xl">Условия работы</h3>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {terms.map((term) => (
-            <li key={term.title} className="glass rounded-2xl p-4">
-              <p className="text-sm font-extrabold">{term.title}</p>
-              <p className="mt-1 text-sm leading-relaxed text-muted">{term.text}</p>
+            <li key={term.title} className="glass card-lift flex flex-col rounded-3xl p-5 md:p-6">
+              <span
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-mint-soft text-teal"
+                aria-hidden
+              >
+                <ServiceIconMark type={term.icon} />
+              </span>
+              <h4 className="mt-4 text-base font-extrabold tracking-tight">{term.title}</h4>
+              <p className="mt-1.5 flex-1 text-sm leading-relaxed text-muted">{term.text}</p>
+              {term.price ? (
+                <span className="mt-4 w-fit rounded-full bg-mint-soft px-2.5 py-1 text-[11px] font-bold text-teal">
+                  {term.price}
+                </span>
+              ) : null}
             </li>
           ))}
         </ul>
-
-        <div className="mt-5 rounded-2xl border border-mint bg-white px-5 py-4 text-sm font-semibold text-navy md:px-6">
-          После запуска: поддержка и доработки{" "}
-          <span className="font-extrabold">от 1 500 ₽/мес</span>
-        </div>
       </div>
     </section>
   );
@@ -218,6 +240,36 @@ function ServiceIconMark({ type }: { type: ServiceIcon }) {
         <svg {...common}>
           <rect x="3" y="5" width="18" height="12" rx="2" />
           <path d="M10 9v4l3.5-2L10 9zM8 21h8M12 17v4" />
+        </svg>
+      );
+    case "deal":
+      return (
+        <svg {...common}>
+          <path d="M4 6h16M4 12h16M4 18h16" />
+          <circle cx="9" cy="6" r="2" fill="currentColor" />
+          <circle cx="15" cy="12" r="2" fill="currentColor" />
+          <circle cx="7" cy="18" r="2" fill="currentColor" />
+        </svg>
+      );
+    case "edit":
+      return (
+        <svg {...common}>
+          <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z" />
+          <path d="M13.5 6.5l4 4" />
+        </svg>
+      );
+    case "shield":
+      return (
+        <svg {...common}>
+          <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" />
+          <path d="M9 12l2 2 4-4" />
+        </svg>
+      );
+    case "support":
+      return (
+        <svg {...common}>
+          <path d="M20 11a8 8 0 0 0-14.5-4.6M4 13a8 8 0 0 0 14.5 4.6" />
+          <path d="M5 3v4h4M19 21v-4h-4" />
         </svg>
       );
     case "mvp":
