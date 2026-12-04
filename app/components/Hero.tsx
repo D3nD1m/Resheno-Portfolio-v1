@@ -51,7 +51,7 @@ export default function Hero() {
               Посмотреть работы
             </a>
           </div>
-          <p className="text-sm text-ink-soft">Предоплата 50% · 2 круга правок · Гарантия 2 недели</p>
+          <p className="text-sm text-ink-soft">Индивидуальные условия · Правки включены · Гарантия 2 недели</p>
         </div>
 
         <div className="relative hidden h-[440px] min-w-0 flex-[1_1_480px] animate-fade-up delay-1 md:block">
