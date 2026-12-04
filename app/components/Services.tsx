@@ -18,66 +18,61 @@ const services: {
 }[] = [
   {
     title: "Сайт",
-    scope: "Лендинг, формы, квиз, SEO",
-    term: "2–14 дн",
-    price: "от 25 000 ₽",
+    scope: "Лендинг, формы, квиз, адаптив под телефон",
+    term: "2–4 дн",
+    price: "от 7 000 ₽",
     icon: "site",
   },
   {
-    title: "Магазин",
-    scope: "Каталог, оплата, заказы",
-    term: "10–21 дн",
-    price: "от 120 000 ₽",
-    icon: "shop",
-  },
-  {
-    title: "Запись",
-    scope: "Слоты, календарь, напоминания",
-    term: "5–12 дн",
-    price: "от 55 000 ₽",
-    icon: "booking",
-  },
-  {
     title: "Бот",
-    scope: "Telegram, Mini App, виджет",
-    term: "4–16 дн",
-    price: "от 35 000 ₽",
+    scope: "Telegram, Discord, Mini App",
+    term: "1–3 дн",
+    price: "от 5 000 ₽",
     icon: "bot",
   },
   {
-    title: "AI-ассистент",
-    scope: "Ответы по вашим данным",
-    term: "7–14 дн",
-    price: "от 50 000 ₽",
+    title: "Бот с записью",
+    scope: "Слоты, напоминания, админка",
+    term: "2–4 дн",
+    price: "от 12 000 ₽",
+    icon: "booking",
+  },
+  {
+    title: "ИИ-ассистент",
+    scope: "Отвечает живым языком по вашим данным",
+    term: "3–5 дн",
+    price: "от 15 000 ₽",
     icon: "ai",
   },
   {
-    title: "CRM и кабинеты",
-    scope: "Воронка, роли, отчёты",
-    term: "7–16 дн",
-    price: "от 70 000 ₽",
-    icon: "crm",
-  },
-  {
     title: "Автоматизация",
-    scope: "Связки систем, дашборд",
-    term: "3–12 дн",
-    price: "от 25 000 ₽",
+    scope: "Парсеры, связки систем, интеграции",
+    term: "1–3 дн",
+    price: "от 3 000 ₽",
     icon: "auto",
   },
   {
-    title: "MVP",
-    scope: "Один сценарий до запуска",
-    term: "10–21 дн",
-    price: "от 150 000 ₽",
-    icon: "mvp",
+    title: "CRM и дашборды",
+    scope: "Воронка, роли, отчёты",
+    term: "4–7 дн",
+    price: "от 20 000 ₽",
+    icon: "crm",
   },
   {
     title: "Сообщества и стримы",
     scope: "Discord-боты, ИИ-соведущая, сцены для OBS",
-    term: "3–14 дн",
-    price: "цена по задаче",
+    term: "1–5 дн",
+    price: "от 5 000 ₽",
     icon: "community",
+  },
+];
+
+const terms = [
+  { title: "Предоплата 50%", text: "Вторая половина — после сдачи, когда всё работает." },
+  { title: "2 круга правок", text: "Входят в цену, без доплат." },
+  {
+    title: "2 недели гарантии",
+    text: "Если что-то не работает, как договорились, — чиню бесплатно.",
   },
 ];
 
@@ -97,7 +92,7 @@ export default function Services() {
           </h2>
         </div>
 
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((service) => (
             <li key={service.title} className="glass card-lift flex flex-col rounded-3xl p-5 md:p-6">
               <div className="flex items-start gap-3">
@@ -122,14 +117,23 @@ export default function Services() {
           ))}
         </ul>
 
-        <p className="mt-8 max-w-3xl text-sm leading-relaxed text-muted">
-          Это основные форматы. Узкие задачи — парсеры, HR, лояльность, документы, сети и франшизы —
-          по запросу. Напишите, что нужно сделать.
+        <p className="mt-8 max-w-3xl text-base leading-relaxed text-navy">
+          Цена зависит от задачи. Опишите, что нужно, — назову точную стоимость и срок в тот же
+          день. Узкие задачи — интернет-магазин, MVP, HR, лояльность, документы — тоже по запросу.
         </p>
 
+        <ul className="mt-6 grid gap-3 md:grid-cols-3">
+          {terms.map((term) => (
+            <li key={term.title} className="glass rounded-2xl p-4">
+              <p className="text-sm font-extrabold">{term.title}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted">{term.text}</p>
+            </li>
+          ))}
+        </ul>
+
         <div className="mt-5 rounded-2xl border border-mint/70 bg-mint-soft/40 px-5 py-4 text-sm font-semibold text-navy md:px-6">
-          После запуска: правки и развитие{" "}
-          <span className="font-extrabold">от 25 000 ₽/мес</span>
+          После запуска: поддержка и доработки{" "}
+          <span className="font-extrabold">от 1 500 ₽/мес</span>
         </div>
       </div>
     </section>
