@@ -102,7 +102,7 @@ const cases: Case[] = [
     main: "/images/projects/arina-main.webp",
     mainAlt: "Сцена стрима: Арина ведёт чат, пока стример отошёл",
     details: [
-      { src: "/images/projects/arina-2017.webp", alt: "Тематическая сцена «Вечер воспоминаний»" },
+      { src: "/images/projects/arina-scene-chat.webp", alt: "Арина ведёт тематический вечер в чате стрима" },
       { src: "/images/projects/arina-chat.png", alt: "Ответы Арины в чате Twitch" },
     ],
     tags: ["Twitch", "Голос", "Аватар", "OBS", "Сцены"],
