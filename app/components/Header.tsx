@@ -35,7 +35,10 @@ export default function Header() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 md:px-8">
         <a href="#top" className="flex items-center gap-2.5" aria-label="РЕШЕНО — наверх">
           <LogoMark />
-          <span className="text-lg font-extrabold tracking-[0.04em]">РЕШЕНО</span>
+          <span className="flex flex-col leading-none">
+            <span className="text-lg font-extrabold tracking-[0.04em]">РЕШЕНО</span>
+            <span className="mt-0.5 text-[11px] font-semibold text-muted">Денис</span>
+          </span>
         </a>
 
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Основная навигация">
@@ -51,9 +54,11 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href="#contacts" className="btn-primary hidden px-4 py-2.5 text-sm sm:inline-flex">
-            Обсудить проект
-          </a>
+          <span className="hidden sm:inline-flex">
+            <a href="#contacts" className="btn-primary px-4 py-2.5 text-sm">
+              Обсудить задачу
+            </a>
+          </span>
           <a
             href={contacts.telegram}
             className="hidden h-10 w-10 items-center justify-center rounded-xl border border-line bg-white/70 text-navy transition-colors hover:border-teal md:inline-flex"
@@ -98,7 +103,7 @@ export default function Header() {
               className="btn-primary mt-3"
               onClick={() => setOpen(false)}
             >
-              Обсудить проект
+              Обсудить задачу
             </a>
           </nav>
         </div>

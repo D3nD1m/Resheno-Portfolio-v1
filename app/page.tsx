@@ -2,7 +2,6 @@ import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Value from "./components/Value";
 import Projects from "./components/Projects";
-import BotCase from "./components/BotCase";
 import Services from "./components/Services";
 import Process from "./components/Process";
 import About from "./components/About";
@@ -17,7 +16,6 @@ export default function Home() {
         <Hero />
         <Value />
         <Projects />
-        <BotCase />
         <Services />
         <Process />
         <About />

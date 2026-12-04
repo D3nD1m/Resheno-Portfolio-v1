@@ -17,7 +17,7 @@ export default function FinalCta() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={contacts.telegram} className="inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-bold text-navy transition hover:bg-mint-soft">
-                Написать мне
+                Обсудить задачу
               </a>
               <a href="#projects" className="inline-flex items-center justify-center rounded-full border border-white/30 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10">
                 Посмотреть работы

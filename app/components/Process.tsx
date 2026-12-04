@@ -2,7 +2,7 @@ const stages = [
   {
     n: "01",
     title: "Обсуждаем задачу",
-    text: "Выясняю, кто ваши клиенты, какое действие важно на сайте и как сейчас принимаются обращения.",
+    text: "Выясняю, кто ваши клиенты, что должен делать сайт или бот и как сейчас принимаются обращения.",
   },
   {
     n: "02",
@@ -28,7 +28,7 @@ export default function Process() {
         <div className="max-w-2xl">
           <p className="text-xs font-bold tracking-[0.16em] text-teal uppercase">Как работаю</p>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">
-            Предсказуемый процесс без лишней неопределённости
+            Как всё проходит — по шагам
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted">
             Вы всегда понимаете, на каком этапе проект и что будет дальше.

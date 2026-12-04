@@ -9,16 +9,16 @@ const cards = [
     alt: "Скриншот лендинга Luna Beauty Studio",
   },
   {
-    title: "North Cut",
-    href: projectLinks.northCut,
-    image: "/images/projects/northcut-desktop.png",
-    alt: "Скриншот лендинга North Cut",
+    title: "Discord-бот для пати",
+    href: "#bots",
+    image: "/images/projects/discord-main.png",
+    alt: "Карточка пати с кнопками управления в Discord",
   },
   {
-    title: "Дашборд обращений",
-    href: projectLinks.dashboard,
-    image: "/images/projects/dashboard-desktop.png",
-    alt: "Скриншот дашборда обработки обращений",
+    title: "Арина — ИИ-соведущая",
+    href: "#ai",
+    image: "/images/projects/arina-main.webp",
+    alt: "Сцена стрима с ИИ-соведущей Ариной",
   },
 ];
 
@@ -43,8 +43,8 @@ export default function Hero() {
             которые реально работают
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
-            Я Денис и делаю всё сам: от первого экрана сайта до ИИ-соведущей на стриме. Каждый
-            проект ниже — реальная работа, а не шаблон.
+            Я Денис и делаю всё сам: от первого экрана сайта до ИИ-соведущей на стриме. Ниже — мои
+            работы: от лендингов до ботов, которые работают прямо сейчас.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a href="#contacts" className="btn-primary">
@@ -63,8 +63,9 @@ export default function Hero() {
               <li key={card.title} className={`relative ${i === 1 ? "delay-1" : i === 2 ? "delay-2" : ""}`}>
                 <a
                   href={card.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(card.href.startsWith("http")
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
                   className="glass card-lift group block overflow-hidden rounded-3xl"
                 >
                   <div className="relative aspect-[16/11] overflow-hidden bg-bg-soft">
@@ -80,7 +81,7 @@ export default function Hero() {
                   <div className="flex items-center justify-between gap-3 px-4 py-3.5">
                     <span className="text-sm font-bold">{card.title}</span>
                     <span className="text-teal" aria-hidden>
-                      ↗
+                      {card.href.startsWith("http") ? "↗" : "↓"}
                     </span>
                   </div>
                 </a>

@@ -34,7 +34,7 @@ const cases: Case[] = [
     href: projectLinks.luna,
     main: "/images/projects/luna-desktop.png",
     mainAlt: "Первый экран Luna Beauty Studio",
-    tags: ["Первый экран", "Услуги", "Галерея", "Запись", "Mobile"],
+    tags: ["Первый экран", "Услуги", "Галерея", "Запись", "Телефон"],
   },
   {
     id: "north",
@@ -45,7 +45,7 @@ const cases: Case[] = [
     href: projectLinks.northCut,
     main: "/images/projects/northcut-desktop.png",
     mainAlt: "Первый экран North Cut",
-    tags: ["Hero", "Прайс", "Стиль", "Запись", "Mobile"],
+    tags: ["Первый экран", "Прайс", "Стиль", "Запись", "Телефон"],
   },
   {
     id: "dashboard",
@@ -70,6 +70,8 @@ const cases: Case[] = [
     mainAlt: "Лента заявок с оценкой и готовыми откликами в Telegram",
     tags: ["Telegram", "ИИ-разбор", "Воронка", "Распорядок", "Учёт денег"],
     badge: "Работает каждый день",
+    bridge:
+      "Для бизнеса: так же бот может следить за заявками, упоминаниями и конкурентами в чатах и присылать вам только главное.",
   },
   {
     id: "discord",

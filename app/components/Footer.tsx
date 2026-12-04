@@ -28,6 +28,16 @@ export default function Footer() {
                 Дашборд обращений
               </a>
             </li>
+            <li>
+              <a href={projectLinks.arinaTwitch} target="_blank" rel="noopener noreferrer" className="hover:text-teal">
+                Арина — ИИ-соведущая
+              </a>
+            </li>
+            <li>
+              <a href="#projects" className="hover:text-teal">
+                Все работы
+              </a>
+            </li>
           </ul>
         </div>
         <div>
@@ -39,7 +49,7 @@ export default function Footer() {
             <li><a href="#contacts" className="hover:text-teal">Контакты</a></li>
           </ul>
           <a href={contacts.telegram} className="btn-primary mt-5 inline-flex px-4 py-2.5 text-sm">
-            Обсудить проект
+            Обсудить задачу
           </a>
         </div>
       </div>
