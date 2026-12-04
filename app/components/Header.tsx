@@ -33,7 +33,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-ink-line/70 bg-ink/85 text-ink-text backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 md:px-8">
-        <a href="#top" className="flex items-center gap-2.5" aria-label="РЕШЕНО — наверх">
+        <a href="#top" className="flex items-center gap-2.5" aria-label="РЕШЕНО - наверх">
           <LogoMark />
           <span className="flex flex-col leading-none">
             <span className="text-lg font-extrabold tracking-[0.04em]">РЕШЕНО</span>

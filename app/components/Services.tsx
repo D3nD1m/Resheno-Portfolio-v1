@@ -74,7 +74,7 @@ const terms = [
   { title: "Правки включены", text: "Входят в цену, без доплат." },
   {
     title: "2 недели гарантии",
-    text: "Если что-то не работает, как договорились, — чиню бесплатно.",
+    text: "Если что-то не работает, как договорились, чиню бесплатно.",
   },
 ];
 
@@ -85,7 +85,7 @@ export default function Services() {
         <div className="max-w-2xl">
           <p className="text-xs font-bold tracking-[0.16em] text-teal uppercase">Услуги</p>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">
-            Форматы под задачу — без лишнего
+            Форматы под задачу - без лишнего
           </h2>
         </div>
 
@@ -115,7 +115,7 @@ export default function Services() {
           <li className="flex flex-col rounded-3xl bg-teal p-5 text-white md:p-6">
             <h3 className="pt-1.5 text-lg font-extrabold tracking-tight">Своя задача?</h3>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-white/75">
-              Магазин, MVP, документы, HR или что-то нестандартное. Опишите — назову цену и срок в
+              Магазин, MVP, документы, HR или что-то нестандартное. Опишите - назову цену и срок в
               тот же день.
             </p>
             <a
@@ -128,7 +128,7 @@ export default function Services() {
         </ul>
 
         <p className="mt-8 max-w-3xl text-base leading-relaxed text-navy">
-          «От» — нижняя граница: точная цена зависит от задачи, и я называю её до начала работы.
+          «От» - нижняя граница: точная цена зависит от задачи, и я называю её до начала работы.
         </p>
 
         <ul className="mt-6 grid gap-3 md:grid-cols-3">

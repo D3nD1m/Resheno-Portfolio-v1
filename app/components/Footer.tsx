@@ -30,7 +30,7 @@ export default function Footer() {
             </li>
             <li>
               <a href={projectLinks.arinaTwitch} target="_blank" rel="noopener noreferrer" className="hover:text-accent-soft">
-                Арина — ИИ-соведущая
+                Арина - ИИ-соведущая
               </a>
             </li>
             <li>
@@ -56,7 +56,7 @@ export default function Footer() {
       <div className="border-t border-ink-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5 text-xs text-ink-soft md:flex-row md:items-center md:justify-between md:px-8">
           <p>© {new Date().getFullYear()} РЕШЕНО</p>
-          <p>Лендинги и дашборд — переработанные версии реальных заказов, названия и данные изменены.</p>
+          <p>Лендинги и дашборд - переработанные версии реальных заказов, названия и данные изменены.</p>
         </div>
       </div>
     </footer>

@@ -40,7 +40,7 @@ export default function Hero() {
             Сайты, боты и ИИ, <span className="text-accent-soft">которые реально работают</span>
           </h1>
           <p className="max-w-xl text-base leading-relaxed text-ink-muted md:text-lg">
-            Я Денис и делаю всё сам: сайты, ботов и ИИ-ассистентов — от идеи до запуска. Ниже — мои
+            Я Денис и делаю всё сам: сайты, ботов и ИИ-ассистентов - от идеи до запуска. Ниже - мои
             работы, и боты среди них работают прямо сейчас.
           </p>
           <div className="flex flex-wrap gap-3">

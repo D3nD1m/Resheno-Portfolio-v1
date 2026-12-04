@@ -1,4 +1,4 @@
-/** Placeholder contacts — replace before publish */
+/** Placeholder contacts - replace before publish */
 export const contacts = {
   email: "DimoffDA@yandex.ru",
   telegram: "https://t.me/d3n_d1m",

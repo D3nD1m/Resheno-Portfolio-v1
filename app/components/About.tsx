@@ -17,7 +17,7 @@ export default function About() {
             Привет, я Денис
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted">
-            Делаю сайты, ботов и ИИ-ассистентов — сам, от идеи до запуска. Без менеджеров и
+            Делаю сайты, ботов и ИИ-ассистентов - сам, от идеи до запуска. Без менеджеров и
             испорченного телефона: вы обсуждаете задачу с тем, кто её делает.
           </p>
           <p className="mt-4 text-base leading-relaxed text-muted">
