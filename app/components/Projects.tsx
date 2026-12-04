@@ -19,11 +19,15 @@ type Case = {
   /** "screen" — скриншот целиком на мятной подложке, для ботов и стримов */
   layout?: "site" | "screen";
   details?: Shot[];
+  group: "business" | "community";
+  /** Мостик: чем этот проект полезен бизнесу */
+  bridge?: string;
 };
 
 const cases: Case[] = [
   {
     id: "luna",
+    group: "business",
     type: "Лендинг для бьюти-студии",
     title: "Luna Beauty Studio",
     text: "Светлый эмоциональный лендинг, который знакомит с услугами студии и мягко ведёт посетителя к записи.",
@@ -34,6 +38,7 @@ const cases: Case[] = [
   },
   {
     id: "north",
+    group: "business",
     type: "Лендинг студии мужской стрижки",
     title: "North Cut",
     text: "Сдержанный сайт с чёткой подачей услуг, цен и характера студии.",
@@ -44,6 +49,7 @@ const cases: Case[] = [
   },
   {
     id: "dashboard",
+    group: "business",
     type: "Интерфейс автоматизации для локального бизнеса",
     title: "Система обработки обращений",
     text: "Единый интерфейс, в котором бизнес видит обращения, активные сценарии и текущую работу с клиентами.",
@@ -54,7 +60,20 @@ const cases: Case[] = [
     note: "Показатели на демонстрационном экране — пример интерфейса, не коммерческий результат студии.",
   },
   {
+    id: "assistant",
+    group: "business",
+    layout: "screen",
+    type: "Telegram-бот-ассистент",
+    title: "Секретарь фрилансера",
+    text: "Сам находит заявки в десятках чатов, оценивает, подходят ли они, и пишет готовый отклик. Воронка ведётся кнопками, а заодно бот держит распорядок дня, доходы и расходы.",
+    main: "/images/projects/assistant-main.png",
+    mainAlt: "Лента заявок с оценкой и готовыми откликами в Telegram",
+    tags: ["Telegram", "ИИ-разбор", "Воронка", "Распорядок", "Учёт денег"],
+    badge: "Работает каждый день",
+  },
+  {
     id: "discord",
+    group: "community",
     layout: "screen",
     type: "Discord-бот для игрового сообщества",
     title: "Регистрация на пати",
@@ -68,20 +87,12 @@ const cases: Case[] = [
     ],
     tags: ["Discord", "Веб-форма", "Модерация", "Антискам", "Посещаемость"],
     badge: "Реальный заказ",
-  },
-  {
-    id: "assistant",
-    layout: "screen",
-    type: "Telegram-бот-ассистент",
-    title: "Секретарь фрилансера",
-    text: "Сам находит заявки в десятках чатов, оценивает, подходят ли они, и пишет готовый отклик. Воронка ведётся кнопками, а заодно бот держит распорядок дня, доходы и расходы.",
-    main: "/images/projects/assistant-main.png",
-    mainAlt: "Лента заявок с оценкой и готовыми откликами в Telegram",
-    tags: ["Telegram", "ИИ-разбор", "Воронка", "Распорядок", "Учёт денег"],
-    badge: "Работает каждый день",
+    bridge:
+      "Для бизнеса: та же связка «заявка → проверка → список» подходит для записи клиентов, мероприятий и мастер-классов.",
   },
   {
     id: "arina",
+    group: "community",
     layout: "screen",
     type: "ИИ-соведущая для стримов",
     title: "Арина",
@@ -94,6 +105,8 @@ const cases: Case[] = [
     ],
     tags: ["Twitch", "Голос", "Аватар", "OBS", "Сцены"],
     status: "Работает на стримах · развивается",
+    bridge:
+      "Для бизнеса: тот же ИИ-движок отвечает вашим клиентам живым языком и только по вашим данным.",
     href: projectLinks.arinaTwitch,
     linkLabel: "Канал, где она работает",
   },
@@ -151,6 +164,70 @@ function ScreenMedia({ item }: { item: Case }) {
   );
 }
 
+function CaseCard({ item }: { item: Case }) {
+  return (
+    <article className="glass-strong overflow-hidden rounded-[2rem]">
+      <div className="grid gap-0 lg:grid-cols-[1.35fr_0.65fr]">
+        {item.layout === "screen" ? <ScreenMedia item={item} /> : <SiteMedia item={item} />}
+        <div className="flex flex-col justify-center p-6 md:p-8">
+          {item.status ? (
+            <p className="mb-3 flex w-fit items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+              {item.status}
+            </p>
+          ) : null}
+          <p className="text-xs font-bold tracking-wide text-teal uppercase">{item.type}</p>
+          <h4 className="mt-2 text-2xl font-extrabold">{item.title}</h4>
+          <p className="mt-3 text-sm leading-relaxed text-muted">{item.text}</p>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {item.tags.map((tag) => (
+              <li
+                key={tag}
+                className="rounded-full border border-mint/70 bg-white/70 px-3 py-1 text-xs font-semibold text-navy/80"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
+          {item.note ? (
+            <p className="mt-4 text-xs leading-relaxed text-muted/90">{item.note}</p>
+          ) : null}
+          {item.bridge ? (
+            <p className="mt-5 border-l-2 border-teal/60 pl-3 text-xs leading-relaxed text-navy/80">
+              {item.bridge}
+            </p>
+          ) : null}
+          {item.badge ? (
+            <p className="mt-6 w-fit rounded-full border border-teal/40 px-4 py-2 text-xs font-bold text-teal">
+              {item.badge}
+            </p>
+          ) : null}
+          {item.href ? (
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary mt-6 w-fit"
+            >
+              {item.linkLabel ?? "Открыть проект"}
+            </a>
+          ) : null}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function CaseList({ items }: { items: Case[] }) {
+  return (
+    <div className="mt-8 space-y-14">
+      {items.map((item) => (
+        <CaseCard key={item.id} item={item} />
+      ))}
+    </div>
+  );
+}
+
 export default function Projects() {
   return (
     <section id="projects" className="scroll-mt-24 bg-bg-soft/60 py-16 md:py-20">
@@ -166,54 +243,20 @@ export default function Projects() {
           </p>
         </div>
 
-        <div className="mt-12 space-y-14">
-          {cases.map((item) => (
-            <article key={item.id} className="glass-strong overflow-hidden rounded-[2rem]">
-              <div className="grid gap-0 lg:grid-cols-[1.35fr_0.65fr]">
-                {item.layout === "screen" ? <ScreenMedia item={item} /> : <SiteMedia item={item} />}
-                <div className="flex flex-col justify-center p-6 md:p-8">
-                  {item.status ? (
-                    <p className="mb-3 flex w-fit items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-                      <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
-                      {item.status}
-                    </p>
-                  ) : null}
-                  <p className="text-xs font-bold tracking-wide text-teal uppercase">{item.type}</p>
-                  <h3 className="mt-2 text-2xl font-extrabold">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">{item.text}</p>
-                  <ul className="mt-5 flex flex-wrap gap-2">
-                    {item.tags.map((tag) => (
-                      <li
-                        key={tag}
-                        className="rounded-full border border-mint/70 bg-white/70 px-3 py-1 text-xs font-semibold text-navy/80"
-                      >
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                  {item.note ? (
-                    <p className="mt-4 text-xs leading-relaxed text-muted/90">{item.note}</p>
-                  ) : null}
-                  {item.badge ? (
-                    <p className="mt-6 w-fit rounded-full border border-teal/40 px-4 py-2 text-xs font-bold text-teal">
-                      {item.badge}
-                    </p>
-                  ) : null}
-                  {item.href ? (
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-primary mt-6 w-fit"
-                    >
-                      {item.linkLabel ?? "Открыть проект"}
-                    </a>
-                  ) : null}
-                </div>
-              </div>
-            </article>
-          ))}
+        <h3 className="mt-12 text-xl font-extrabold tracking-tight md:text-2xl">Для бизнеса</h3>
+        <CaseList items={cases.filter((c) => c.group === "business")} />
+
+        <div id="community" className="mt-20 max-w-2xl scroll-mt-24">
+          <h3 className="text-xl font-extrabold tracking-tight md:text-2xl">
+            Для сообществ и стримеров
+          </h3>
+          <p className="mt-3 text-base leading-relaxed text-muted">
+            Те же боты, ИИ и автоматизация работают там, где клиенты — это зрители и игроки.
+            Здесь проекты для Discord, Twitch и онлайн-сообществ — и под каждым видно, как то же
+            решение пригодится бизнесу.
+          </p>
         </div>
+        <CaseList items={cases.filter((c) => c.group === "community")} />
       </div>
     </section>
   );

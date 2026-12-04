@@ -6,7 +6,8 @@ type ServiceIcon =
   | "ai"
   | "crm"
   | "auto"
-  | "mvp";
+  | "mvp"
+  | "community";
 
 const services: {
   title: string;
@@ -71,6 +72,13 @@ const services: {
     price: "от 150 000 ₽",
     icon: "mvp",
   },
+  {
+    title: "Сообщества и стримы",
+    scope: "Discord-боты, ИИ-соведущая, сцены для OBS",
+    term: "3–14 дн",
+    price: "цена по задаче",
+    icon: "community",
+  },
 ];
 
 export default function Services() {
@@ -89,7 +97,7 @@ export default function Services() {
           </h2>
         </div>
 
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => (
             <li key={service.title} className="glass card-lift flex flex-col rounded-3xl p-5 md:p-6">
               <div className="flex items-start gap-3">
@@ -190,6 +198,13 @@ function ServiceIconMark({ type }: { type: ServiceIcon }) {
           <circle cx="18" cy="7" r="2.5" />
           <circle cx="18" cy="17" r="2.5" />
           <path d="M8.4 11.2 15.5 8M8.4 12.8 15.5 16" />
+        </svg>
+      );
+    case "community":
+      return (
+        <svg {...common}>
+          <rect x="3" y="5" width="18" height="12" rx="2" />
+          <path d="M10 9v4l3.5-2L10 9zM8 21h8M12 17v4" />
         </svg>
       );
     case "mvp":

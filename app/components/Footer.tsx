@@ -46,7 +46,7 @@ export default function Footer() {
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5 text-xs text-muted md:flex-row md:items-center md:justify-between md:px-8">
           <p>© {new Date().getFullYear()} РЕШЕНО</p>
-          <p>Представленные проекты являются демонстрационными концепциями студии.</p>
+          <p>Лендинги и дашборд — демонстрационные концепции студии, боты и ИИ-соведущая — работающие проекты.</p>
         </div>
       </div>
     </footer>

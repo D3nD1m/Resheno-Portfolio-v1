@@ -5,6 +5,7 @@ import { contacts } from "@/lib/contacts";
 
 const nav = [
   { href: "#projects", label: "Проекты" },
+  { href: "#community", label: "Сообщества" },
   { href: "#services", label: "Услуги" },
   { href: "#process", label: "Как работаем" },
   { href: "#about", label: "О студии" },
