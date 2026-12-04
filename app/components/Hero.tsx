@@ -36,10 +36,6 @@ export default function Hero() {
       />
       <div className="relative mx-auto flex max-w-6xl flex-wrap items-center gap-12 px-5 pt-14 pb-20 md:px-8 md:pt-20 md:pb-24">
         <div className="flex min-w-0 flex-[1_1_460px] flex-col gap-6 animate-fade-up">
-          <p className="flex w-fit items-center gap-2 rounded-full border border-emerald-900/70 bg-emerald-950/60 px-3.5 py-1.5 text-xs font-semibold text-emerald-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden />
-            Без посредников · от идеи до запуска
-          </p>
           <h1 className="text-4xl leading-[1.06] font-extrabold tracking-tight sm:text-5xl lg:text-[3.5rem]">
             Сайты, боты и ИИ, <span className="text-accent-soft">которые реально работают</span>
           </h1>
