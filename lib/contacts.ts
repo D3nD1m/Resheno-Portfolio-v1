@@ -10,4 +10,5 @@ export const projectLinks = {
   luna: "https://luna-beauty-studio-iota.vercel.app/",
   northCut: "https://north-cut-v2-9.vercel.app/",
   dashboard: "https://resheno-2lozdvj9i-resheno.vercel.app/dashboard",
+  arinaTwitch: "https://www.twitch.tv/tvarinablet",
 } as const;
