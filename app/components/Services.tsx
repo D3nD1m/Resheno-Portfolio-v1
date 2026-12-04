@@ -1,3 +1,5 @@
+import { contacts } from "@/lib/contacts";
+
 type ServiceIcon =
   | "site"
   | "shop"
@@ -115,11 +117,23 @@ export default function Services() {
               </div>
             </li>
           ))}
+          <li className="flex flex-col rounded-3xl bg-navy p-5 text-white md:p-6">
+            <h3 className="pt-1.5 text-lg font-extrabold tracking-tight">Своя задача?</h3>
+            <p className="mt-3 flex-1 text-sm leading-relaxed text-white/75">
+              Магазин, MVP, документы, HR или что-то нестандартное. Опишите — назову цену и срок в
+              тот же день.
+            </p>
+            <a
+              href={contacts.telegram}
+              className="mt-5 inline-flex w-fit items-center rounded-full bg-white px-4 py-2 text-sm font-bold text-navy transition hover:bg-mint-soft"
+            >
+              Написать в Telegram ↗
+            </a>
+          </li>
         </ul>
 
         <p className="mt-8 max-w-3xl text-base leading-relaxed text-navy">
-          Цена зависит от задачи. Опишите, что нужно, — назову точную стоимость и срок в тот же
-          день. Узкие задачи — интернет-магазин, MVP, HR, лояльность, документы — тоже по запросу.
+          «От» — нижняя граница: точная цена зависит от задачи, и я называю её до начала работы.
         </p>
 
         <ul className="mt-6 grid gap-3 md:grid-cols-3">
