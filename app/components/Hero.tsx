@@ -20,7 +20,7 @@ const shots = [
   {
     href: "#business",
     label: "Telegram-секретарь",
-    image: "/images/projects/assistant-feed.png",
+    image: "/images/projects/assistant-leads.png",
     alt: "Лента заявок с готовыми откликами в Telegram",
     box: "right-[6%] bottom-0 h-[230px] w-[30%]",
     fit: "object-cover object-[50%_30%]",

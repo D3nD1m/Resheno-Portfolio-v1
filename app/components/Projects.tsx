@@ -13,7 +13,6 @@ type Case = {
   /** Чем этот проект полезен бизнесу */
   bridge?: string;
   badge?: string;
-  status?: string;
   note?: string;
   href?: string;
   linkLabel?: string;
@@ -48,7 +47,7 @@ const cases: Case[] = [
     label: "Telegram-бот",
     title: "Секретарь, который сам находит мне заказы",
     text: "Каждый день читает десятки чатов, оценивает заявки и приносит только подходящие — с готовым откликом. Воронка ведётся кнопками прямо в Telegram.",
-    image: "/images/projects/assistant-feed.png",
+    image: "/images/projects/assistant-leads.png",
     imageAlt: "Лента заявок с оценкой и готовыми откликами в Telegram",
     imageFit: "object-cover object-[50%_30%]",
     badge: "Работает каждый день",
@@ -103,7 +102,7 @@ const cases: Case[] = [
     text: "Соведущая на Twitch: VTuber-аватар с голосом, отвечает зрителям, держит чат, пока меня нет, и ведёт тематические вечера.",
     image: "/images/projects/arina-main.webp",
     imageAlt: "Сцена стрима: Арина ведёт чат, пока стример отошёл",
-    status: "Работает на стримах · развивается",
+    badge: "Работает на стримах",
     bridge: "Для бизнеса: тот же ИИ-движок отвечает вашим клиентам живым языком и только по вашим данным.",
     href: projectLinks.arinaTwitch,
     linkLabel: "Канал, где она работает",
@@ -132,12 +131,6 @@ const cell: Record<Case["size"], string> = {
 function Meta({ item, big }: { item: Case; big?: boolean }) {
   return (
     <div className={`flex flex-1 flex-col gap-2.5 ${big ? "p-6 md:p-7" : "p-5"}`}>
-      {item.status ? (
-        <p className="flex w-fit items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />
-          {item.status}
-        </p>
-      ) : null}
       <div className="flex flex-wrap items-center gap-2">
         <p className="text-[11px] font-bold tracking-[0.12em] text-teal uppercase">{item.label}</p>
         {item.badge ? (
