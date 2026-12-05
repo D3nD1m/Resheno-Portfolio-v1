@@ -10,9 +10,11 @@ const manrope = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://resheno-portfolio-v1.vercel.app"),
+  alternates: { canonical: "/" },
   title: "РЕШЕНО - сайты, боты и ИИ-ассистенты",
   description:
-    "Денис: делаю сайты, Telegram- и Discord-ботов, ИИ-ассистентов и автоматизацию для бизнеса, сообществ и стримеров. Все примеры - реальные проекты.",
+    "Разработка сайтов, Telegram- и Discord-ботов, ИИ-ассистентов и автоматизации под ключ. Денис делает всё сам: лендинги, боты с записью, CRM. Цены от 3 000 ₽, гарантия 2 недели.",
   icons: { icon: "/icon.svg" },
   openGraph: {
     title: "РЕШЕНО - сайты, боты и ИИ-ассистенты",
