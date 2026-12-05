@@ -20,7 +20,7 @@ export default function FinalCta() {
                 Обсудить задачу
               </a>
               <a href="#projects" className="btn-ghost-dark">
-                Посмотреть работы
+                Смотреть проекты
               </a>
             </div>
             <dl className="mt-8 grid gap-3 text-sm text-white/80 sm:grid-cols-3">

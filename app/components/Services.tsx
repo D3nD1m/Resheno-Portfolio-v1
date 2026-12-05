@@ -82,12 +82,12 @@ const terms: { title: string; text: string; icon: ServiceIcon; price?: string }[
   { title: "Правки включены", text: "Входят в цену, без доплат.", icon: "edit" },
   {
     title: "2 недели гарантии",
-    text: "Если что-то не работает, как договорились, чиню бесплатно.",
+    text: "Если что-то идёт не так, как договорились, чиню бесплатно.",
     icon: "shield",
   },
   {
     title: "Поддержка",
-    text: "После запуска: доработки и помощь, когда проект растёт.",
+    text: "После запуска: улучшения и помощь, когда проект растёт.",
     icon: "support",
     price: "от 1 500 ₽/мес",
   },
@@ -143,10 +143,10 @@ export default function Services() {
         </ul>
 
         <p className="mt-6 text-sm leading-relaxed text-muted">
-          «От» - нижняя граница: точная цена зависит от задачи, и я называю её до начала работы.
+          «От» - нижняя граница: точная цена зависит от задачи, и я называю её заранее.
         </p>
 
-        <h3 className="mt-14 text-xl font-extrabold tracking-tight md:text-2xl">Условия работы</h3>
+        <h3 className="mt-14 text-xl font-extrabold tracking-tight md:text-2xl">Условия</h3>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {terms.map((term) => (
             <li key={term.title} className="glass card-lift flex flex-col rounded-3xl p-5 md:p-6">

@@ -36,7 +36,7 @@ const cases: Case[] = [
       { src: "/images/projects/luna-detail-1.jpg", alt: "Блок услуг Luna Beauty Studio" },
       { src: "/images/projects/luna-detail-2.jpg", alt: "Галерея работ Luna Beauty Studio" },
     ],
-    note: "Переработанная версия реального заказа, название изменено.",
+    note: "Обновлённая версия реального заказа, название изменено.",
     href: projectLinks.luna,
     linkLabel: "Открыть сайт",
   },
@@ -50,8 +50,8 @@ const cases: Case[] = [
     image: "/images/projects/assistant-leads.png",
     imageAlt: "Лента заявок с оценкой и готовыми откликами в Telegram",
     imageFit: "object-cover object-[50%_30%]",
-    badge: "Работает каждый день",
-    bridge: "Для бизнеса: такой же бот следит за заявками, упоминаниями и конкурентами в чатах и присылает вам только главное.",
+    badge: "В деле каждый день",
+    bridge: "Для бизнеса: такой же помощник следит за заявками, упоминаниями и конкурентами в чатах и присылает вам только главное.",
   },
   {
     id: "north",
@@ -63,7 +63,7 @@ const cases: Case[] = [
     image: "/images/projects/northcut-desktop.png",
     imageAlt: "Первый экран North Cut",
     imageFit: "object-cover object-top",
-    note: "Переработанная версия реального заказа, название изменено.",
+    note: "Обновлённая версия реального заказа, название изменено.",
     href: projectLinks.northCut,
     linkLabel: "Открыть сайт",
   },
@@ -77,7 +77,7 @@ const cases: Case[] = [
     image: "/images/projects/dashboard-desktop.png",
     imageAlt: "Дашборд обработки обращений",
     imageFit: "object-cover object-left-top",
-    note: "Переработанная версия реального заказа, название и данные изменены.",
+    note: "Обновлённая версия реального заказа, название и данные изменены.",
     href: projectLinks.dashboard,
     linkLabel: "Открыть",
   },
@@ -103,10 +103,10 @@ const cases: Case[] = [
     text: "Соведущая на Twitch: VTuber-аватар с голосом, отвечает зрителям, держит чат, пока меня нет, и ведёт тематические вечера.",
     image: "/images/projects/arina-main.webp",
     imageAlt: "Сцена стрима: Арина ведёт чат, пока стример отошёл",
-    badge: "Работает на стримах",
+    badge: "Ведёт стримы",
     bridge: "Для бизнеса: тот же ИИ-движок отвечает вашим клиентам живым языком и только по вашим данным.",
     href: projectLinks.arinaTwitch,
-    linkLabel: "Канал, где она работает",
+    linkLabel: "Смотреть на Twitch",
   },
 ];
 
@@ -114,7 +114,7 @@ const blocks: { id: Case["block"]; title: string; text: string }[] = [
   {
     id: "business",
     title: "Для бизнеса",
-    text: "Сайты, с которых записываются, и боты, которые не дают заявкам потеряться.",
+    text: "Сайты, с которых записываются, и помощники, с которыми заявки не теряются.",
   },
   {
     id: "community",
@@ -208,11 +208,11 @@ export default function Projects() {
     <section id="projects" className="scroll-mt-24 py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-bold tracking-[0.16em] text-teal uppercase">Работы</p>
+          <p className="text-xs font-bold tracking-[0.16em] text-teal uppercase">Проекты</p>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">Что я уже сделал</h2>
           <p className="mt-4 text-base leading-relaxed text-muted">
-            Всё ниже - реальные проекты. Лендинги и дашборд - переработанные версии прошлых заказов,
-            названия и данные изменены. Боты работают прямо сейчас.
+            Всё ниже - реальные проекты. Лендинги и дашборд - обновлённые версии прошлых заказов,
+            названия и данные изменены. Секретарь, Discord-бот и Арина запущены и в деле каждый день.
           </p>
         </div>
 

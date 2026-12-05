@@ -4,9 +4,9 @@ import { useEffect, useId, useState } from "react";
 import { contacts } from "@/lib/contacts";
 
 const nav = [
-  { href: "#projects", label: "Работы" },
+  { href: "#projects", label: "Проекты" },
   { href: "#services", label: "Услуги" },
-  { href: "#process", label: "Как работаю" },
+  { href: "#process", label: "Этапы" },
   { href: "#about", label: "Обо мне" },
   { href: "#contacts", label: "Контакты" },
 ];

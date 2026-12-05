@@ -37,18 +37,18 @@ export default function Hero() {
       <div className="relative mx-auto flex max-w-6xl flex-wrap items-center gap-12 px-5 pt-14 pb-20 md:px-8 md:pt-20 md:pb-24">
         <div className="flex min-w-0 flex-[1_1_460px] flex-col gap-6 animate-fade-up">
           <h1 className="text-4xl leading-[1.06] font-extrabold tracking-tight sm:text-5xl lg:text-[3.5rem]">
-            Сайты, боты и ИИ, <span className="text-accent-soft">которые реально работают</span>
+            Сайты, боты и ИИ, <span className="text-accent-soft">которые решают задачи</span>
           </h1>
           <p className="max-w-xl text-base leading-relaxed text-ink-muted md:text-lg">
-            Я Денис и делаю всё сам: сайты, ботов и ИИ-ассистентов - от идеи до запуска. Ниже - мои
-            работы, и боты среди них работают прямо сейчас.
+            Я Денис и веду каждый проект сам - от идеи до запуска. Ниже - примеры, и часть из них
+            прямо сейчас в деле.
           </p>
           <div className="flex flex-wrap gap-3">
             <a href="#contacts" className="btn-accent">
               Обсудить задачу
             </a>
             <a href="#projects" className="btn-ghost-dark">
-              Посмотреть работы
+              Смотреть проекты
             </a>
           </div>
           <p className="text-sm text-ink-soft">Индивидуальные условия · Правки включены · Гарантия 2 недели</p>

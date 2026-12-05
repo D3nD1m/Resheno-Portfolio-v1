@@ -17,7 +17,7 @@ const stages = [
   {
     n: "04",
     title: "Разрабатываю и запускаю",
-    text: "Собираю сайт или бота, проверяю на устройствах, публикую и передаю доступы с кратким объяснением.",
+    text: "Собираю проект, проверяю на устройствах, публикую и передаю доступы с кратким объяснением.",
   },
 ];
 
@@ -26,7 +26,7 @@ export default function Process() {
     <section id="process" className="scroll-mt-24 py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-bold tracking-[0.16em] text-teal uppercase">Как работаю</p>
+          <p className="text-xs font-bold tracking-[0.16em] text-teal uppercase">Как всё проходит</p>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">
             Как всё проходит - по шагам
           </h2>

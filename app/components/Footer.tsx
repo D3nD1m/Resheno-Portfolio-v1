@@ -11,7 +11,7 @@ export default function Footer() {
           </p>
         </div>
         <div>
-          <p className="text-xs font-bold tracking-wide text-ink-soft uppercase">Работы</p>
+          <p className="text-xs font-bold tracking-wide text-ink-soft uppercase">Проекты</p>
           <ul className="mt-3 space-y-2 text-sm font-semibold">
             <li>
               <a href={projectLinks.luna} target="_blank" rel="noopener noreferrer" className="hover:text-accent-soft">
@@ -35,7 +35,7 @@ export default function Footer() {
             </li>
             <li>
               <a href="#projects" className="hover:text-accent-soft">
-                Все работы
+                Все проекты
               </a>
             </li>
           </ul>
@@ -44,7 +44,7 @@ export default function Footer() {
           <p className="text-xs font-bold tracking-wide text-ink-soft uppercase">Навигация</p>
           <ul className="mt-3 space-y-2 text-sm font-semibold">
             <li><a href="#services" className="hover:text-accent-soft">Услуги</a></li>
-            <li><a href="#process" className="hover:text-accent-soft">Как работаю</a></li>
+            <li><a href="#process" className="hover:text-accent-soft">Этапы</a></li>
             <li><a href="#about" className="hover:text-accent-soft">Обо мне</a></li>
             <li><a href="#contacts" className="hover:text-accent-soft">Контакты</a></li>
           </ul>
@@ -56,7 +56,7 @@ export default function Footer() {
       <div className="border-t border-ink-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5 text-xs text-ink-soft md:flex-row md:items-center md:justify-between md:px-8">
           <p>© {new Date().getFullYear()} РЕШЕНО</p>
-          <p>Лендинги и дашборд - переработанные версии реальных заказов, названия и данные изменены.</p>
+          <p>Лендинги и дашборд - обновлённые версии реальных заказов, названия и данные изменены.</p>
         </div>
       </div>
     </footer>
